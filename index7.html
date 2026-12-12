@@ -1,0 +1,2052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152b">
+<title>MATHORA - Smart Mathematics</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #10152b;
+  color: #f5f6ff;
+  font-family: Arial, sans-serif;
+  padding: 14px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #a78bfa;
+  letter-spacing: 2px;
+}
+
+#languageSelect {
+  background: #252d4d;
+  color: white;
+  padding: 10px;
+  border: 1px solid #59658e;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#29245b,#563a91,#1b527b);
+  padding: 28px 18px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #e1ddff;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 22px 0 14px;
+  color: #c4b5fd;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.tool-card {
+  background: #1c2543;
+  border: 1px solid #354267;
+  border-radius: 15px;
+  padding: 17px 12px;
+  min-height: 105px;
+  cursor: pointer;
+  transition: .2s;
+  color: white;
+  text-align: left;
+}
+
+.tool-card:active {
+  transform: scale(.97);
+  background: #34305e;
+}
+
+.tool-icon {
+  font-size: 25px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.tool-card h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.tool-card p {
+  color: #aeb9d8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.app-section {
+  display: none;
+  background: #1c2543;
+  border: 1px solid #354267;
+  border-radius: 17px;
+  padding: 17px;
+  margin-top: 20px;
+}
+
+.app-section.active {
+  display: block;
+}
+
+.app-section h2 {
+  color: #c4b5fd;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #b9c3df;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 12px;
+  background: #101a34;
+  color: white;
+  border: 1px solid #526184;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.action-btn {
+  background: #7654d9;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 16px;
+  margin: 5px 3px 5px 0;
+  font-weight: bold;
+}
+
+.back-btn {
+  background: #354267;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+}
+
+.result {
+  background: #101a34;
+  border: 1px solid #6654a8;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+footer {
+  text-align: center;
+  color: #8794b5;
+  font-size: 12px;
+  padding: 30px 5px;
+}
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .tool-card {
+  text-align: right;
+}
+
+@media(max-width:360px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MATHORA</div>
+
+  <select id="languageSelect" aria-label="Select language">
+    <option value="en">English</option>
+    <option value="bn">বাংলা</option>
+    <option value="es">Español</option>
+    <option value="ar">العربية</option>
+    <option value="hi">हिन्दी</option>
+    <option value="ur">اردو</option>
+  </select>
+</header>
+
+<main>
+
+<div class="hero">
+  <h1 id="heroTitle">Smart Mathematics</h1>
+  <p id="heroDesc">
+    Explore mathematics, solve problems and calculate everything
+    with your intelligent mathematics companion.
+  </p>
+</div>
+
+<h2 class="section-title" id="dashboardTitle">
+  Mathematics Tools
+</h2>
+
+<div class="tool-grid" id="toolGrid"></div>
+
+<div id="appSections"></div>
+
+<footer id="footerText">
+  MATHORA © 2026 | Smart Mathematics Platform
+</footer>
+
+</main>
+
+<!-- PART 2: ALL TOOL INTERFACES -->
+
+<section class="app-section" id="scientific">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="scientific">Scientific Calculator</h2>
+<p class="description" data-t="scientificDesc">Perform arithmetic and scientific calculations.</p>
+<input id="sciInput" placeholder="Enter calculation">
+<div id="sciKeys" class="scientific-keypad"></div>
+<button class="action-btn" onclick="calculateScientific()" data-t="calculate">Calculate</button>
+<button class="action-btn" onclick="clearScientific()" data-t="clear">Clear</button>
+<div class="result" id="sciResult" data-t="ready">Ready</div>
+</section>
+
+<section class="app-section" id="land">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="land">Land Share Calculator</h2>
+<p class="description" data-t="landDesc">Calculate land ownership shares.</p>
+<label data-t="totalLand">Total land</label>
+<input id="landTotal" type="number" placeholder="Total land">
+<label data-t="owners">Number of owners</label>
+<input id="landOwners" type="number" placeholder="Number of owners">
+<label data-t="yourShare">Your share percentage</label>
+<input id="landPercent" type="number" placeholder="Share percentage">
+<button class="action-btn" onclick="calculateLand()" data-t="calculate">Calculate</button>
+<div class="result" id="landResult"></div>
+</section>
+
+<section class="app-section" id="zakat">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="zakat">Zakat Calculator</h2>
+<p class="description" data-t="zakatDesc">Estimate your Zakat at 2.5% of eligible net assets above Nisab.</p>
+<label data-t="cash">Cash and savings</label>
+<input id="zCash" type="number" placeholder="Cash">
+<label data-t="gold">Gold and silver value</label>
+<input id="zGold" type="number" placeholder="Gold and silver">
+<label data-t="business">Business assets</label>
+<input id="zBusiness" type="number" placeholder="Business assets">
+<label data-t="debts">Due debts</label>
+<input id="zDebt" type="number" placeholder="Debts">
+<label data-t="nisab">Nisab value</label>
+<input id="zNisab" type="number" placeholder="Nisab">
+<button class="action-btn" onclick="calculateZakat()" data-t="calculate">Calculate</button>
+<div class="result" id="zResult"></div>
+</section>
+
+<section class="app-section" id="solver">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="solver">Math Solver</h2>
+<p class="description" data-t="solverDesc">Solve basic mathematical expressions.</p>
+<input id="solverInput" placeholder="Example: 25+30*2">
+<button class="action-btn" onclick="solveMath()" data-t="solve">Solve</button>
+<div class="result" id="solverResult"></div>
+</section>
+
+<section class="app-section" id="algebra">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="algebra">Algebra Encyclopedia</h2>
+<p class="description" data-t="algebraDesc">Learn important algebra concepts.</p>
+<select id="algebraTopic">
+<option value="linear" data-t="linear">Linear equation</option>
+<option value="quadratic" data-t="quadratic">Quadratic equation</option>
+<option value="factor" data-t="factor">Factorization</option>
+<option value="formula" data-t="formula">Algebra formulas</option>
+</select>
+<button class="action-btn" onclick="showAlgebra()" data-t="learn">Learn</button>
+<div class="result" id="algebraResult"></div>
+</section>
+
+<section class="app-section" id="tutorials">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="tutorials">Math Tutorials</h2>
+<p class="description" data-t="tutorialsDesc">Simple mathematics lessons.</p>
+<select id="tutorialTopic">
+<option value="addition" data-t="addition">Addition</option>
+<option value="fraction" data-t="fraction">Fractions</option>
+<option value="percentage" data-t="percentage">Percentage</option>
+<option value="equation" data-t="equation">Equations</option>
+</select>
+<button class="action-btn" onclick="showTutorial()" data-t="learn">Learn</button>
+<div class="result" id="tutorialResult"></div>
+</section>
+
+<section class="app-section" id="currency">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="currency">Currency Converter</h2>
+<p class="description" data-t="currencyDesc">Convert currencies using online exchange rates.</p>
+<input id="currencyAmount" type="number" value="1" placeholder="Amount">
+<label data-t="from">From</label>
+<select id="currencyFrom"></select>
+<label data-t="to">To</label>
+<select id="currencyTo"></select>
+<button class="action-btn" onclick="convertCurrency()" data-t="convert">Convert</button>
+<div class="result" id="currencyResult"></div>
+</section>
+
+<section class="app-section" id="everyday">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="everyday">Everyday Math</h2>
+<p class="description" data-t="everydayDesc">Percentage, discount and average calculator.</p>
+<h3 data-t="percentage">Percentage</h3>
+<input id="everyNumber" type="number" placeholder="Number">
+<input id="everyPercent" type="number" placeholder="Percentage">
+<button class="action-btn" onclick="calculatePercentage()" data-t="calculate">Calculate</button>
+<div class="result" id="percentageResult"></div>
+<h3 data-t="discount">Discount</h3>
+<input id="originalPrice" type="number" placeholder="Original price">
+<input id="discountPercent" type="number" placeholder="Discount percentage">
+<button class="action-btn" onclick="calculateDiscount()" data-t="calculate">Calculate</button>
+<div class="result" id="discountResult"></div>
+<h3 data-t="average">Average</h3>
+<input id="averageNumbers" placeholder="Example: 10,20,30">
+<button class="action-btn" onclick="calculateAverage()" data-t="calculate">Calculate</button>
+<div class="result" id="averageResult"></div>
+</section>
+
+<section class="app-section" id="geometry">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="geometry">Geometry Calculator</h2>
+<p class="description" data-t="geometryDesc">Calculate areas and perimeters.</p>
+<select id="geoShape">
+<option value="square" data-t="square">Square</option>
+<option value="rectangle" data-t="rectangle">Rectangle</option>
+<option value="circle" data-t="circle">Circle</option>
+<option value="triangle" data-t="triangle">Triangle</option>
+</select>
+<input id="geoA" type="number" placeholder="Length or radius">
+<input id="geoB" type="number" placeholder="Width or height">
+<button class="action-btn" onclick="calculateGeometry()" data-t="calculate">Calculate</button>
+<div class="result" id="geoResult"></div>
+</section>
+
+<section class="app-section" id="statistics">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="statistics">Statistics & Probability</h2>
+<p class="description" data-t="statisticsDesc">Analyze number data and probability.</p>
+<input id="statsNumbers" placeholder="Example: 2,4,6,8,10">
+<button class="action-btn" onclick="calculateStatistics()" data-t="statistics">Analyze</button>
+<div class="result" id="statsResult"></div>
+<h3 data-t="probability">Probability</h3>
+<input id="favorable" type="number" placeholder="Favorable outcomes">
+<input id="possible" type="number" placeholder="Total outcomes">
+<button class="action-btn" onclick="calculateProbability()" data-t="calculate">Calculate</button>
+<div class="result" id="probResult"></div>
+</section>
+
+<section class="app-section" id="calculus">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="calculus">Basic Calculus</h2>
+<p class="description" data-t="calculusDesc">Calculate a simple power-rule derivative.</p>
+<label data-t="coefficient">Coefficient a</label>
+<input id="calcA" type="number" value="1">
+<label data-t="power">Power n</label>
+<input id="calcN" type="number" value="2">
+<button class="action-btn" onclick="calculateDerivative()" data-t="differentiate">Differentiate</button>
+<div class="result" id="calculusResult"></div>
+</section>
+
+<section class="app-section" id="inheritance">
+<button class="back-btn" onclick="goHome()" data-t="back">← Back</button>
+<h2 data-t="inheritance">Islamic Inheritance</h2>
+<p class="description" data-t="inheritanceDesc">Educational simplified estimate. This is not a complete Faraid calculation.</p>
+<label data-t="estate">Net estate amount</label>
+<input id="estateAmount" type="number" placeholder="Estate amount">
+<label data-t="spouse">Spouse share fraction (e.g. 0.125)</label>
+<input id="spouseFraction" type="number" placeholder="0.125">
+<label data-t="sons">Number of sons</label>
+<input id="sons" type="number" value="0">
+<label data-t="daughters">Number of daughters</label>
+<input id="daughters" type="number" value="0">
+<button class="action-btn" onclick="calculateInheritance()" data-t="calculate">Calculate</button>
+<div class="result" id="inheritanceResult"></div>
+</section>
+
+<!-- PART 3: NAVIGATION AND SCIENTIFIC CALCULATOR -->
+
+<script>
+const TOOL_LIST = [
+["scientific","🧮","scientificDesc"],
+["land","🌍","landDesc"],
+["zakat","🌙","zakatDesc"],
+["solver","✏️","solverDesc"],
+["algebra","📘","algebraDesc"],
+["tutorials","🎓","tutorialsDesc"],
+["currency","💱","currencyDesc"],
+["everyday","📊","everydayDesc"],
+["geometry","📐","geometryDesc"],
+["statistics","📈","statisticsDesc"],
+["calculus","∫","calculusDesc"],
+["inheritance","☪️","inheritanceDesc"]
+];
+
+function goHome() {
+  document.querySelectorAll(".app-section")
+    .forEach(section => section.classList.remove("active"));
+
+  document.getElementById("toolGrid").style.display = "grid";
+  document.getElementById("dashboardTitle").style.display = "block";
+  document.querySelector(".hero").style.display = "block";
+  window.scrollTo(0,0);
+}
+
+function showSection(id) {
+  document.querySelectorAll(".app-section")
+    .forEach(section => section.classList.remove("active"));
+
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  section.classList.add("active");
+  document.getElementById("toolGrid").style.display = "none";
+  document.getElementById("dashboardTitle").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
+
+  window.scrollTo(0,0);
+}
+
+function buildToolGrid() {
+  const grid = document.getElementById("toolGrid");
+  grid.innerHTML = "";
+
+  TOOL_LIST.forEach(([id,icon,desc]) => {
+    const card = document.createElement("button");
+    card.className = "tool-card";
+    card.type = "button";
+    card.innerHTML =
+      '<span class="tool-icon">' + icon + '</span>' +
+      '<h3 data-tool-title="' + id + '"></h3>' +
+      '<p data-tool-desc="' + desc + '"></p>';
+
+    card.onclick = () => showSection(id);
+    grid.appendChild(card);
+  });
+}
+
+buildToolGrid();
+
+function showResult(id,message) {
+  const box = document.getElementById(id);
+  if (box) box.textContent = message;
+}
+
+function numberValue(id) {
+  return Number(document.getElementById(id).value) || 0;
+}
+
+/* SCIENTIFIC CALCULATOR */
+
+const scientificButtons = [
+"7","8","9","÷",
+"4","5","6","×",
+"1","2","3","−",
+"0",".","(",")",
+"+","sin","cos","tan",
+"√","π","^","⌫",
+"AC","="
+];
+
+function buildScientificKeys() {
+  const area = document.getElementById("sciKeys");
+  area.innerHTML = "";
+
+  scientificButtons.forEach(key => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = key;
+
+    button.onclick = () => {
+      const input = document.getElementById("sciInput");
+
+      if (key === "AC") {
+        input.value = "";
+      } else if (key === "⌫") {
+        input.value = input.value.slice(0,-1);
+      } else if (key === "=") {
+        calculateScientific();
+      } else if (["sin","cos","tan","√"].includes(key)) {
+        input.value += key + "(";
+      } else {
+        const symbols = {
+          "÷":"/",
+          "×":"*",
+          "−":"-",
+          "π":"pi",
+          "^":"**"
+        };
+        input.value += symbols[key] || key;
+      }
+
+      input.focus();
+    };
+
+    area.appendChild(button);
+  });
+}
+
+buildScientificKeys();
+
+function evaluateExpression(expression) {
+  let exp = expression
+    .replace(/×/g,"*")
+    .replace(/÷/g,"/")
+    .replace(/−/g,"-")
+    .replace(/\^/g,"**")
+    .replace(/\bpi\b/gi,"Math.PI")
+    .replace(/\bsin\(/gi,"Math.sin(")
+    .replace(/\bcos\(/gi,"Math.cos(")
+    .replace(/\btan\(/gi,"Math.tan(")
+    .replace(/\bsqrt\(/gi,"Math.sqrt(")
+    .replace(/√\(/g,"Math.sqrt(");
+
+  if (!/^[0-9+\-*/().\sA-Za-z]*$/.test(exp)) {
+    throw new Error("Invalid expression");
+  }
+
+  if (/[A-Za-z](?!ath\.)/.test(exp.replace(/Math\./g,""))) {
+    throw new Error("Invalid function");
+  }
+
+  return Function('"use strict"; return (' + exp + ')')();
+}
+
+function calculateScientific() {
+  try {
+    const expression = document.getElementById("sciInput").value.trim();
+
+    if (!expression) {
+      showResult("sciResult","Enter a calculation first.");
+      return;
+    }
+
+    const result = evaluateExpression(expression);
+
+    if (!Number.isFinite(result)) {
+      throw new Error("Invalid result");
+    }
+
+    showResult("sciResult", "Result: " + result);
+  } catch(error) {
+    showResult("sciResult","Invalid calculation. Please check your expression.");
+  }
+}
+
+function clearScientific() {
+  document.getElementById("sciInput").value = "";
+  showResult("sciResult","Ready");
+}
+
+/* MATH SOLVER */
+
+function solveMath() {
+  try {
+    const expression = document.getElementById("solverInput").value;
+    const result = evaluateExpression(expression);
+
+    if (!Number.isFinite(result)) throw new Error();
+
+    showResult("solverResult","Answer: " + result);
+  } catch(error) {
+    showResult("solverResult","Please enter a valid mathematical expression.");
+  }
+}
+
+/* LAND SHARE */
+
+function calculateLand() {
+  const total = numberValue("landTotal");
+  const owners = numberValue("landOwners");
+  const percent = numberValue("landPercent");
+
+  if (total <= 0 || owners <= 0 ||
+      percent < 0 || percent > 100) {
+    showResult("landResult","Enter valid land and ownership values.");
+    return;
+  }
+
+  const share = total * percent / 100;
+  const equalShare = total / owners;
+
+  showResult("landResult",
+    "Your share: " + share +
+    "\nEqual share per owner: " + equalShare +
+    "\nRemaining land: " + (total-share)
+  );
+}
+
+/* ZAKAT */
+
+function calculateZakat() {
+  const cash = numberValue("zCash");
+  const gold = numberValue("zGold");
+  const business = numberValue("zBusiness");
+  const debt = numberValue("zDebt");
+  const nisab = numberValue("zNisab");
+
+  const assets = cash + gold + business;
+  const net = Math.max(0,assets-debt);
+
+  if (assets <= 0 || nisab <= 0) {
+    showResult("zResult","Enter at least one asset and the Nisab value.");
+    return;
+  }
+
+  if (net < nisab) {
+    showResult("zResult","Below Nisab. Estimated Zakat: 0");
+    return;
+  }
+
+  showResult("zResult",
+    "Total assets: " + assets.toFixed(2) +
+    "\nNet assets: " + net.toFixed(2) +
+    "\nEstimated Zakat (2.5%): " + (net*0.025).toFixed(2)
+  );
+}
+</script>
+
+<!-- PART 4: CURRENCY AND EVERYDAY CALCULATIONS -->
+
+<script>
+
+/* CURRENCY CONVERTER */
+
+const CURRENCIES = [
+"USD","BDT","EUR","GBP","INR","PKR",
+"JPY","SAR","AED","CAD","AUD","CNY",
+"CHF","SGD","MYR","TRY","KWD","QAR",
+"OMR","NPR","LKR","IDR","THB","NZD",
+"ZAR","RUB","KRW","HKD","SEK","NOK"
+];
+
+function buildCurrencyOptions() {
+  const from = document.getElementById("currencyFrom");
+  const to = document.getElementById("currencyTo");
+
+  from.innerHTML = "";
+  to.innerHTML = "";
+
+  CURRENCIES.forEach(code => {
+    const option1 = new Option(code,code);
+    const option2 = new Option(code,code);
+    from.add(option1);
+    to.add(option2);
+  });
+
+  from.value = "USD";
+  to.value = "BDT";
+}
+
+buildCurrencyOptions();
+
+async function convertCurrency() {
+  const amount = numberValue("currencyAmount");
+  const from = document.getElementById("currencyFrom").value;
+  const to = document.getElementById("currencyTo").value;
+
+  if (amount < 0) {
+    showResult("currencyResult","Enter a valid amount.");
+    return;
+  }
+
+  showResult("currencyResult","Loading live exchange rate...");
+
+  try {
+    const response = await fetch(
+      "https://open.er-api.com/v6/latest/" + from
+    );
+
+    if (!response.ok) throw new Error();
+
+    const data = await response.json();
+
+    if (data.result !== "success" || !data.rates[to]) {
+      throw new Error();
+    }
+
+    const rate = data.rates[to];
+    const converted = amount * rate;
+
+    showResult("currencyResult",
+      amount.toLocaleString() + " " + from +
+      " = " + converted.toLocaleString(
+        undefined,{maximumFractionDigits:4}
+      ) + " " + to +
+      "\n1 " + from + " = " + rate + " " + to +
+      "\nRate date: " + data.time_last_update_utc
+    );
+
+  } catch(error) {
+    showResult("currencyResult",
+      "Unable to get live exchange rates. Check your internet connection."
+    );
+  }
+}
+
+/* PERCENTAGE */
+
+function calculatePercentage() {
+  const number = numberValue("everyNumber");
+  const percent = numberValue("everyPercent");
+
+  const result = number * percent / 100;
+
+  showResult("percentageResult",
+    percent + "% of " + number + " = " + result.toFixed(2)
+  );
+}
+
+/* DISCOUNT */
+
+function calculateDiscount() {
+  const price = numberValue("originalPrice");
+  const discount = numberValue("discountPercent");
+
+  if (price < 0 || discount < 0 || discount > 100) {
+    showResult("discountResult","Enter valid price and discount values.");
+    return;
+  }
+
+  const saved = price * discount / 100;
+  const finalPrice = price - saved;
+
+  showResult("discountResult",
+    "Original price: " + price.toFixed(2) +
+    "\nDiscount amount: " + saved.toFixed(2) +
+    "\nFinal price: " + finalPrice.toFixed(2)
+  );
+}
+
+/* AVERAGE */
+
+function calculateAverage() {
+  const raw = document.getElementById("averageNumbers").value;
+
+  const numbers = raw.split(",")
+    .map(value => Number(value.trim()));
+
+  if (!raw.trim() || numbers.some(n => !Number.isFinite(n))) {
+    showResult("averageResult",
+      "Enter numbers separated by commas."
+    );
+    return;
+  }
+
+  const sum = numbers.reduce((a,b) => a+b,0);
+  const average = sum / numbers.length;
+
+  showResult("averageResult",
+    "Count: " + numbers.length +
+    "\nSum: " + sum +
+    "\nAverage: " + average
+  );
+}
+
+</script>
+
+<!-- PART 5: GEOMETRY, STATISTICS AND CALCULUS -->
+
+<script>
+
+/* GEOMETRY */
+
+function calculateGeometry() {
+  const shape = document.getElementById("geoShape").value;
+  const a = numberValue("geoA");
+  const b = numberValue("geoB");
+
+  if (a <= 0 || (shape !== "circle" && b <= 0)) {
+    showResult("geoResult","Enter valid positive measurements.");
+    return;
+  }
+
+  let area = 0;
+  let perimeter = 0;
+
+  if (shape === "square") {
+    area = a*a;
+    perimeter = 4*a;
+  }
+
+  else if (shape === "rectangle") {
+    area = a*b;
+    perimeter = 2*(a+b);
+  }
+
+  else if (shape === "circle") {
+    area = Math.PI*a*a;
+    perimeter = 2*Math.PI*a;
+  }
+
+  else if (shape === "triangle") {
+    area = (a*b)/2;
+    perimeter = null;
+  }
+
+  showResult("geoResult",
+    "Area: " + area.toFixed(4) +
+    "\nPerimeter: " +
+    (perimeter === null ?
+    "Enter all three sides to calculate perimeter." :
+    perimeter.toFixed(4))
+  );
+}
+
+/* STATISTICS */
+
+function calculateStatistics() {
+  const raw = document.getElementById("statsNumbers").value;
+
+  const values = raw.split(",")
+    .map(v => Number(v.trim()));
+
+  if (!raw.trim() || values.some(v => !Number.isFinite(v))) {
+    showResult("statsResult","Enter numbers separated by commas.");
+    return;
+  }
+
+  const sorted = [...values].sort((a,b)=>a-b);
+  const count = values.length;
+  const sum = values.reduce((a,b)=>a+b,0);
+  const mean = sum/count;
+
+  let median;
+
+  if (count % 2 === 0) {
+    median = (sorted[count/2-1]+sorted[count/2])/2;
+  } else {
+    median = sorted[Math.floor(count/2)];
+  }
+
+  const frequency = {};
+
+  values.forEach(n => {
+    frequency[n] = (frequency[n] || 0)+1;
+  });
+
+  const maxFrequency = Math.max(...Object.values(frequency));
+
+  const modes = Object.keys(frequency)
+    .filter(k => frequency[k] === maxFrequency);
+
+  const variance = values.reduce(
+    (sum,n)=>sum+(n-mean)**2,0
+  )/count;
+
+  const standardDeviation = Math.sqrt(variance);
+
+  showResult("statsResult",
+    "Count: " + count +
+    "\nSum: " + sum +
+    "\nMean: " + mean +
+    "\nMedian: " + median +
+    "\nMode: " +
+    (maxFrequency === 1 ? "No repeated value" : modes.join(", ")) +
+    "\nVariance: " + variance +
+    "\nStandard deviation: " + standardDeviation
+  );
+}
+
+/* PROBABILITY */
+
+function calculateProbability() {
+  const favorable = numberValue("favorable");
+  const possible = numberValue("possible");
+
+  if (favorable < 0 || possible <= 0 || favorable > possible) {
+    showResult("probResult","Enter valid outcome values.");
+    return;
+  }
+
+  const probability = favorable/possible;
+
+  showResult("probResult",
+    "Probability: " + probability +
+    "\nPercentage: " + (probability*100).toFixed(2) + "%"
+  );
+}
+
+/* BASIC CALCULUS: POWER RULE */
+
+function calculateDerivative() {
+  const a = numberValue("calcA");
+  const n = numberValue("calcN");
+
+  const coefficient = a*n;
+  const power = n-1;
+
+  let result;
+
+  if (n === 0) {
+    result = "Derivative = 0";
+  } else if (power === 0) {
+    result = "Derivative = " + coefficient;
+  } else {
+    result = "Derivative = " + coefficient + "x^" + power;
+  }
+
+  showResult("calculusResult",
+    "For f(x) = " + a + "x^" + n +
+    "\n" + result +
+    "\nUsing the power rule."
+  );
+}
+
+</script>
+
+<!-- PART 6: ALGEBRA, TUTORIALS AND INHERITANCE -->
+
+<script>
+
+/* ALGEBRA LESSONS */
+
+function showAlgebra() {
+  const topic = document.getElementById("algebraTopic").value;
+  const lang = currentMathoraLanguage;
+
+  const lessons = {
+    linear: {
+      en:"Linear equation: ax + b = 0. Solution: x = -b/a. Example: 2x + 4 = 0, so x = -2.",
+      bn:"সরল সমীকরণ: ax + b = 0। সমাধান: x = -b/a। উদাহরণ: 2x + 4 = 0 হলে x = -2।",
+      es:"Ecuación lineal: ax + b = 0. Solución: x = -b/a. Ejemplo: 2x + 4 = 0, entonces x = -2.",
+      ar:"المعادلة الخطية: ax + b = 0. الحل: x = -b/a. مثال: 2x + 4 = 0، إذن x = -2.",
+      hi:"रैखिक समीकरण: ax + b = 0। हल: x = -b/a। उदाहरण: 2x + 4 = 0, इसलिए x = -2।",
+      ur:"خطی مساوات: ax + b = 0۔ حل: x = -b/a۔ مثال: 2x + 4 = 0، اس لیے x = -2۔"
+    },
+    quadratic: {
+      en:"Quadratic equation: ax² + bx + c = 0. Formula: x = (-b ± √(b² - 4ac))/(2a).",
+      bn:"দ্বিঘাত সমীকরণ: ax² + bx + c = 0। সূত্র: x = (-b ± √(b² - 4ac))/(2a)।",
+      es:"Ecuación cuadrática: ax² + bx + c = 0. Fórmula: x = (-b ± √(b² - 4ac))/(2a).",
+      ar:"المعادلة التربيعية: ax² + bx + c = 0. القانون: x = (-b ± √(b² - 4ac))/(2a).",
+      hi:"द्विघात समीकरण: ax² + bx + c = 0। सूत्र: x = (-b ± √(b² - 4ac))/(2a)।",
+      ur:"مربع مساوات: ax² + bx + c = 0۔ فارمولا: x = (-b ± √(b² - 4ac))/(2a)।"
+    },
+    factor: {
+      en:"Factorization means expressing an expression as a product. Example: x² + 5x + 6 = (x + 2)(x + 3).",
+      bn:"উৎপাদকে বিশ্লেষণ হলো রাশিকে গুণফল আকারে লেখা। উদাহরণ: x² + 5x + 6 = (x + 2)(x + 3)।",
+      es:"Factorizar significa expresar una expresión como producto. Ejemplo: x² + 5x + 6 = (x + 2)(x + 3).",
+      ar:"التحليل إلى عوامل يعني كتابة التعبير على شكل حاصل ضرب. مثال: x² + 5x + 6 = (x + 2)(x + 3).",
+      hi:"गुणनखंडन का अर्थ है व्यंजक को गुणनफल के रूप में लिखना। उदाहरण: x² + 5x + 6 = (x + 2)(x + 3)।",
+      ur:"تجزیہ کا مطلب ہے عبارت کو حاصل ضرب کی شکل میں لکھنا۔ مثال: x² + 5x + 6 = (x + 2)(x + 3)۔"
+    },
+    formula: {
+      en:"Important formulas: (a+b)² = a²+2ab+b². (a-b)² = a²-2ab+b². a²-b² = (a-b)(a+b).",
+      bn:"গুরুত্বপূর্ণ সূত্র: (a+b)² = a²+2ab+b²। (a-b)² = a²-2ab+b²। a²-b² = (a-b)(a+b)।",
+      es:"Fórmulas: (a+b)² = a²+2ab+b². (a-b)² = a²-2ab+b². a²-b² = (a-b)(a+b).",
+      ar:"قوانين مهمة: (a+b)² = a²+2ab+b². (a-b)² = a²-2ab+b². a²-b² = (a-b)(a+b).",
+      hi:"महत्वपूर्ण सूत्र: (a+b)² = a²+2ab+b²। (a-b)² = a²-2ab+b²। a²-b² = (a-b)(a+b)।",
+      ur:"اہم فارمولے: (a+b)² = a²+2ab+b²۔ (a-b)² = a²-2ab+b²۔ a²-b² = (a-b)(a+b)۔"
+    }
+  };
+
+  showResult("algebraResult",lessons[topic][lang]);
+}
+
+/* MATHEMATICS TUTORIALS */
+
+function showTutorial() {
+  const topic = document.getElementById("tutorialTopic").value;
+  const lang = currentMathoraLanguage;
+
+  const lessons = {
+    addition: {
+      en:"Addition: Combine numbers. Example: 15 + 25 = 40.",
+      bn:"যোগ: সংখ্যা একসঙ্গে যোগ করো। উদাহরণ: ১৫ + ২৫ = ৪০।",
+      es:"Suma: Combina números. Ejemplo: 15 + 25 = 40.",
+      ar:"الجمع: اجمع الأعداد. مثال: 15 + 25 = 40.",
+      hi:"जोड़: संख्याओं को जोड़ें। उदाहरण: 15 + 25 = 40।",
+      ur:"جمع: اعداد کو جمع کریں۔ مثال: 15 + 25 = 40۔"
+    },
+    fraction: {
+      en:"Fraction: A part of a whole. Example: 1/2 + 1/2 = 1.",
+      bn:"ভগ্নাংশ: কোনো পূর্ণের অংশ। উদাহরণ: ১/২ + ১/২ = ১।",
+      es:"Fracción: Una parte de un todo. Ejemplo: 1/2 + 1/2 = 1.",
+      ar:"الكسر: جزء من الكل. مثال: 1/2 + 1/2 = 1.",
+      hi:"भिन्न: पूरे का एक भाग। उदाहरण: 1/2 + 1/2 = 1।",
+      ur:"کسر: کسی مکمل چیز کا حصہ۔ مثال: 1/2 + 1/2 = 1۔"
+    },
+    percentage: {
+      en:"Percentage: A value out of 100. Example: 20% of 200 = 40.",
+      bn:"শতকরা: ১০০-এর মধ্যে কোনো মান। উদাহরণ: ২০০-এর ২০% = ৪০।",
+      es:"Porcentaje: Un valor de cada 100. Ejemplo: 20% de 200 = 40.",
+      ar:"النسبة المئوية: قيمة من 100. مثال: 20% من 200 = 40.",
+      hi:"प्रतिशत: 100 में से मान। उदाहरण: 200 का 20% = 40।",
+      ur:"فیصد: 100 میں سے قدر۔ مثال: 200 کا 20% = 40۔"
+    },
+    equation: {
+      en:"Equation: An equality. Example: x + 5 = 10, therefore x = 5.",
+      bn:"সমীকরণ: সমান মানের সম্পর্ক। উদাহরণ: x + ৫ = ১০, তাই x = ৫।",
+      es:"Ecuación: Una igualdad. Ejemplo: x + 5 = 10, por tanto x = 5.",
+      ar:"المعادلة: مساواة. مثال: x + 5 = 10، إذن x = 5.",
+      hi:"समीकरण: समानता। उदाहरण: x + 5 = 10, इसलिए x = 5।",
+      ur:"مساوات: برابری۔ مثال: x + 5 = 10، لہٰذا x = 5۔"
+    }
+  };
+
+  showResult("tutorialResult",lessons[topic][lang]);
+}
+
+/* SIMPLIFIED INHERITANCE ESTIMATE */
+
+function calculateInheritance() {
+  const estate = numberValue("estateAmount");
+  const spouse = numberValue("spouseFraction");
+  const sons = numberValue("sons");
+  const daughters = numberValue("daughters");
+
+  if (estate <= 0 || spouse < 0 || spouse > 1 ||
+      sons < 0 || daughters < 0 ||
+      !Number.isInteger(sons) || !Number.isInteger(daughters)) {
+    showResult("inheritanceResult","Enter valid inheritance values.");
+    return;
+  }
+
+  if (sons + daughters === 0) {
+    showResult("inheritanceResult","Enter the number of children.");
+    return;
+  }
+
+  const spouseAmount = estate * spouse;
+  const remaining = estate - spouseAmount;
+  const units = sons*2 + daughters;
+
+  const sonAmount = units ? remaining*2/units : 0;
+  const daughterAmount = units ? remaining/units : 0;
+
+  showResult("inheritanceResult",
+    "Spouse share: " + spouseAmount.toFixed(2) +
+    "\nRemaining estate: " + remaining.toFixed(2) +
+    "\nEach son: " + sonAmount.toFixed(2) +
+    "\nEach daughter: " + daughterAmount.toFixed(2) +
+    "\n\nEducational estimate only. Not a complete Islamic Faraid calculation. Other heirs and legal conditions may change the shares. Verify with a qualified scholar."
+  );
+}
+
+</script>
+
+<!-- PART 7: SIX LANGUAGE TRANSLATION SYSTEM -->
+
+<script>
+
+let currentMathoraLanguage = "en";
+
+const MATHORA_LANG = {
+
+en: {
+back:"← Back", scientific:"Scientific Calculator",
+scientificDesc:"Perform arithmetic and scientific calculations.",
+land:"Land Share Calculator",
+landDesc:"Calculate land ownership shares.",
+zakat:"Zakat Calculator",
+zakatDesc:"Estimate Zakat at 2.5% of eligible net assets above Nisab.",
+solver:"Math Solver", solverDesc:"Solve basic mathematical expressions.",
+algebra:"Algebra Encyclopedia",
+algebraDesc:"Learn important algebra concepts.",
+tutorials:"Math Tutorials",
+tutorialsDesc:"Simple mathematics lessons.",
+currency:"Currency Converter",
+currencyDesc:"Convert currencies using online exchange rates.",
+everyday:"Everyday Math",
+everydayDesc:"Percentage, discount and average calculator.",
+geometry:"Geometry Calculator",
+geometryDesc:"Calculate areas and perimeters.",
+statistics:"Statistics & Probability",
+statisticsDesc:"Analyze number data and probability.",
+calculus:"Basic Calculus",
+calculusDesc:"Calculate a simple power-rule derivative.",
+inheritance:"Islamic Inheritance",
+inheritanceDesc:"Educational simplified estimate. This is not a complete Faraid calculation.",
+calculate:"Calculate", clear:"Clear", ready:"Ready",
+totalLand:"Total land", owners:"Number of owners",
+yourShare:"Your share percentage",
+cash:"Cash and savings", gold:"Gold and silver value",
+business:"Business assets", debts:"Due debts", nisab:"Nisab value",
+solve:"Solve", linear:"Linear equation",
+quadratic:"Quadratic equation", factor:"Factorization",
+formula:"Algebra formulas", learn:"Learn",
+addition:"Addition", fraction:"Fractions",
+percentage:"Percentage", equation:"Equations",
+from:"From", to:"To", convert:"Convert",
+discount:"Discount", average:"Average",
+square:"Square", rectangle:"Rectangle",
+circle:"Circle", triangle:"Triangle",
+probability:"Probability", coefficient:"Coefficient a",
+power:"Power n", differentiate:"Differentiate",
+estate:"Net estate amount", spouse:"Spouse share fraction",
+sons:"Number of sons", daughters:"Number of daughters",
+dashboard:"Mathematics Tools",
+hero:"Smart Mathematics",
+heroDesc:"Explore mathematics, solve problems and calculate everything with your intelligent mathematics companion.",
+footer:"MATHORA © 2026 | Smart Mathematics Platform"
+},
+
+bn: {
+back:"← ফিরে যান", scientific:"বৈজ্ঞানিক ক্যালকুলেটর",
+scientificDesc:"সাধারণ ও বৈজ্ঞানিক গণনা করুন।",
+land:"জমির অংশীদার ক্যালকুলেটর",
+landDesc:"জমির মালিকানার অংশ হিসাব করুন।",
+zakat:"যাকাত ক্যালকুলেটর",
+zakatDesc:"নিসাবের বেশি যোগ্য নিট সম্পদের ২.৫% যাকাত হিসাব করুন।",
+solver:"গণিত সমাধানকারী", solverDesc:"সাধারণ গাণিতিক সমস্যার সমাধান করুন।",
+algebra:"বীজগণিত বিশ্বকোষ",
+algebraDesc:"বীজগণিতের গুরুত্বপূর্ণ বিষয় শিখুন।",
+tutorials:"গণিত টিউটোরিয়াল",
+tutorialsDesc:"সহজ গণিতের পাঠ শিখুন।",
+currency:"মুদ্রা রূপান্তরকারী",
+currencyDesc:"অনলাইন বিনিময় হারে মুদ্রা রূপান্তর করুন।",
+everyday:"দৈনন্দিন গণিত",
+everydayDesc:"শতকরা, ছাড় ও গড় হিসাব করুন।",
+geometry:"জ্যামিতি ক্যালকুলেটর",
+geometryDesc:"ক্ষেত্রফল ও পরিসীমা হিসাব করুন।",
+statistics:"পরিসংখ্যান ও সম্ভাবনা",
+statisticsDesc:"সংখ্যার তথ্য ও সম্ভাবনা বিশ্লেষণ করুন।",
+calculus:"প্রাথমিক ক্যালকুলাস",
+calculusDesc:"পাওয়ার রুল ব্যবহার করে অন্তরক নির্ণয় করুন।",
+inheritance:"ইসলামি উত্তরাধিকার",
+inheritanceDesc:"শিক্ষামূলক সরল হিসাব। এটি পূর্ণ ফারায়েজ হিসাব নয়।",
+calculate:"হিসাব করুন", clear:"মুছুন", ready:"প্রস্তুত",
+totalLand:"মোট জমি", owners:"মালিকের সংখ্যা",
+yourShare:"আপনার অংশের শতকরা হার",
+cash:"নগদ টাকা ও সঞ্চয়", gold:"স্বর্ণ ও রুপার মূল্য",
+business:"ব্যবসার সম্পদ", debts:"পরিশোধযোগ্য ঋণ",
+nisab:"নিসাবের মূল্য", solve:"সমাধান করুন",
+linear:"সরল সমীকরণ", quadratic:"দ্বিঘাত সমীকরণ",
+factor:"উৎপাদকে বিশ্লেষণ", formula:"বীজগণিতের সূত্র",
+learn:"শিখুন", addition:"যোগ", fraction:"ভগ্নাংশ",
+percentage:"শতকরা", equation:"সমীকরণ",
+from:"যে মুদ্রা থেকে", to:"যে মুদ্রায়",
+convert:"রূপান্তর করুন", discount:"ছাড়",
+average:"গড়", square:"বর্গক্ষেত্র",
+rectangle:"আয়তক্ষেত্র", circle:"বৃত্ত",
+triangle:"ত্রিভুজ", probability:"সম্ভাবনা",
+coefficient:"সহগ a", power:"ঘাত n",
+differentiate:"অন্তরক নির্ণয়",
+estate:"নিট সম্পত্তির পরিমাণ",
+spouse:"স্বামী বা স্ত্রীর অংশের ভগ্নাংশ",
+sons:"ছেলের সংখ্যা", daughters:"মেয়ের সংখ্যা",
+dashboard:"গণিতের টুলসমূহ",
+hero:"স্মার্ট গণিত",
+heroDesc:"গণিত শিখুন, সমস্যা সমাধান করুন এবং প্রয়োজনীয় হিসাব করুন আপনার স্মার্ট গণিত সহকারীর সাহায্যে।",
+footer:"MATHORA © ২০২৬ | স্মার্ট গণিত প্ল্যাটফর্ম"
+},
+
+es: {
+back:"← Volver", scientific:"Calculadora científica",
+scientificDesc:"Realiza cálculos aritméticos y científicos.",
+land:"Calculadora de terrenos",
+landDesc:"Calcula las partes de propiedad de un terreno.",
+zakat:"Calculadora de Zakat",
+zakatDesc:"Calcula el Zakat estimado del 2,5% sobre activos netos elegibles por encima del Nisab.",
+solver:"Solucionador matemático", solverDesc:"Resuelve expresiones matemáticas básicas.",
+algebra:"Enciclopedia de álgebra",
+algebraDesc:"Aprende conceptos importantes de álgebra.",
+tutorials:"Tutoriales de matemáticas",
+tutorialsDesc:"Lecciones sencillas de matemáticas.",
+currency:"Conversor de divisas",
+currencyDesc:"Convierte monedas con tasas de cambio en línea.",
+everyday:"Matemáticas cotidianas",
+everydayDesc:"Calcula porcentajes, descuentos y promedios.",
+geometry:"Calculadora de geometría",
+geometryDesc:"Calcula áreas y perímetros.",
+statistics:"Estadística y probabilidad",
+statisticsDesc:"Analiza datos numéricos y probabilidades.",
+calculus:"Cálculo básico",
+calculusDesc:"Calcula derivadas con la regla de potencias.",
+inheritance:"Herencia islámica",
+inheritanceDesc:"Estimación educativa simplificada. No es un cálculo completo de Faraid.",
+calculate:"Calcular", clear:"Borrar", ready:"Listo",
+totalLand:"Terreno total", owners:"Número de propietarios",
+yourShare:"Porcentaje de tu parte",
+cash:"Efectivo y ahorros", gold:"Valor del oro y la plata",
+business:"Activos comerciales", debts:"Deudas pendientes",
+nisab:"Valor del Nisab", solve:"Resolver",
+linear:"Ecuación lineal", quadratic:"Ecuación cuadrática",
+factor:"Factorización", formula:"Fórmulas de álgebra",
+learn:"Aprender", addition:"Suma", fraction:"Fracciones",
+percentage:"Porcentaje", equation:"Ecuaciones",
+from:"De", to:"A", convert:"Convertir",
+discount:"Descuento", average:"Promedio",
+square:"Cuadrado", rectangle:"Rectángulo",
+circle:"Círculo", triangle:"Triángulo",
+probability:"Probabilidad", coefficient:"Coeficiente a",
+power:"Potencia n", differentiate:"Derivar",
+estate:"Valor neto de la herencia",
+spouse:"Fracción del cónyuge", sons:"Número de hijos",
+daughters:"Número de hijas",
+dashboard:"Herramientas matemáticas",
+hero:"Matemáticas inteligentes",
+heroDesc:"Explora las matemáticas, resuelve problemas y calcula con tu compañero matemático inteligente.",
+footer:"MATHORA © 2026 | Plataforma de matemáticas"
+},
+
+ar: {
+back:"← رجوع", scientific:"آلة حاسبة علمية",
+scientificDesc:"إجراء العمليات الحسابية والعلمية.",
+land:"حاسبة حصص الأراضي",
+landDesc:"احسب حصص ملكية الأراضي.",
+zakat:"حاسبة الزكاة",
+zakatDesc:"تقدير الزكاة بنسبة ٢٫٥٪ على صافي الأصول المؤهلة فوق النصاب.",
+solver:"حل المسائل الرياضية", solverDesc:"حل التعابير الرياضية الأساسية.",
+algebra:"موسوعة الجبر",
+algebraDesc:"تعلم مفاهيم الجبر المهمة.",
+tutorials:"دروس الرياضيات",
+tutorialsDesc:"دروس رياضيات مبسطة.",
+currency:"محول العملات",
+currencyDesc:"تحويل العملات باستخدام أسعار الصرف عبر الإنترنت.",
+everyday:"الرياضيات اليومية",
+everydayDesc:"حساب النسبة المئوية والخصم والمتوسط.",
+geometry:"حاسبة الهندسة",
+geometryDesc:"حساب المساحات والمحيطات.",
+statistics:"الإحصاء والاحتمالات",
+statisticsDesc:"تحليل البيانات العددية والاحتمالات.",
+calculus:"التفاضل الأساسي",
+calculusDesc:"حساب المشتقة باستخدام قاعدة القوة.",
+inheritance:"الميراث الإسلامي",
+inheritanceDesc:"تقدير تعليمي مبسط وليس حساب فرائض كاملاً.",
+calculate:"احسب", clear:"مسح", ready:"جاهز",
+totalLand:"إجمالي الأرض", owners:"عدد المالكين",
+yourShare:"نسبة حصتك",
+cash:"النقد والمدخرات", gold:"قيمة الذهب والفضة",
+business:"أصول الأعمال", debts:"الديون المستحقة",
+nisab:"قيمة النصاب", solve:"حل",
+linear:"معادلة خطية", quadratic:"معادلة تربيعية",
+factor:"التحليل إلى عوامل", formula:"قوانين الجبر",
+learn:"تعلم", addition:"الجمع", fraction:"الكسور",
+percentage:"النسبة المئوية", equation:"المعادلات",
+from:"من", to:"إلى", convert:"تحويل",
+discount:"الخصم", average:"المتوسط",
+square:"مربع", rectangle:"مستطيل",
+circle:"دائرة", triangle:"مثلث",
+probability:"الاحتمال", coefficient:"المعامل a",
+power:"الأس n", differentiate:"اشتق",
+estate:"قيمة التركة الصافية",
+spouse:"كسر نصيب الزوج أو الزوجة",
+sons:"عدد الأبناء", daughters:"عدد البنات",
+dashboard:"أدوات الرياضيات",
+hero:"الرياضيات الذكية",
+heroDesc:"استكشف الرياضيات وحل المسائل وأجرِ الحسابات مع مساعدك الرياضي الذكي.",
+footer:"MATHORA © 2026 | منصة الرياضيات"
+},
+
+hi: {
+back:"← वापस जाएँ", scientific:"वैज्ञानिक कैलकुलेटर",
+scientificDesc:"अंकगणित और वैज्ञानिक गणनाएँ करें।",
+land:"भूमि हिस्सेदारी कैलकुलेटर",
+landDesc:"भूमि के स्वामित्व के हिस्से की गणना करें।",
+zakat:"ज़कात कैलकुलेटर",
+zakatDesc:"निसाब से अधिक योग्य शुद्ध संपत्ति पर 2.5% ज़कात का अनुमान लगाएँ।",
+solver:"गणित समाधानकर्ता", solverDesc:"बुनियादी गणितीय व्यंजकों को हल करें।",
+algebra:"बीजगणित विश्वकोश",
+algebraDesc:"बीजगणित की महत्वपूर्ण अवधारणाएँ सीखें।",
+tutorials:"गणित ट्यूटोरियल",
+tutorialsDesc:"गणित के सरल पाठ सीखें।",
+currency:"मुद्रा परिवर्तक",
+currencyDesc:"ऑनलाइन विनिमय दरों से मुद्रा बदलें।",
+everyday:"दैनिक गणित",
+everydayDesc:"प्रतिशत, छूट और औसत की गणना करें।",
+geometry:"ज्यामिति कैलकुलेटर",
+geometryDesc:"क्षेत्रफल और परिमाप की गणना करें।",
+statistics:"सांख्यिकी और प्रायिकता",
+statisticsDesc:"संख्यात्मक डेटा और प्रायिकता का विश्लेषण करें।",
+calculus:"मूल कलन",
+calculusDesc:"घात नियम से अवकलज की गणना करें।",
+inheritance:"इस्लामी विरासत",
+inheritanceDesc:"सरल शैक्षिक अनुमान। यह पूर्ण फ़राइज़ गणना नहीं है।",
+calculate:"गणना करें", clear:"मिटाएँ", ready:"तैयार",
+totalLand:"कुल भूमि", owners:"मालिकों की संख्या",
+yourShare:"आपके हिस्से का प्रतिशत",
+cash:"नकद और बचत", gold:"सोने और चाँदी का मूल्य",
+business:"व्यापारिक संपत्ति", debts:"बकाया ऋण",
+nisab:"निसाब का मूल्य", solve:"हल करें",
+linear:"रैखिक समीकरण", quadratic:"द्विघात समीकरण",
+factor:"गुणनखंडन", formula:"बीजगणित सूत्र",
+learn:"सीखें", addition:"जोड़", fraction:"भिन्न",
+percentage:"प्रतिशत", equation:"समीकरण",
+from:"से", to:"में", convert:"बदलें",
+discount:"छूट", average:"औसत",
+square:"वर्ग", rectangle:"आयत",
+circle:"वृत्त", triangle:"त्रिभुज",
+probability:"प्रायिकता", coefficient:"गुणांक a",
+power:"घात n", differentiate:"अवकलन करें",
+estate:"शुद्ध संपत्ति राशि",
+spouse:"जीवनसाथी के हिस्से का भिन्न",
+sons:"पुत्रों की संख्या", daughters:"पुत्रियों की संख्या",
+dashboard:"गणित उपकरण",
+hero:"स्मार्ट गणित",
+heroDesc:"गणित सीखें, समस्याएँ हल करें और अपने स्मार्ट गणित सहायक से गणना करें।",
+footer:"MATHORA © 2026 | स्मार्ट गणित मंच"
+},
+
+ur: {
+back:"← واپس جائیں", scientific:"سائنسی کیلکولیٹر",
+scientificDesc:"ریاضی اور سائنسی حساب کریں۔",
+land:"زمین کے حصے کا کیلکولیٹر",
+landDesc:"زمین کی ملکیت کے حصے معلوم کریں۔",
+zakat:"زکوٰۃ کیلکولیٹر",
+zakatDesc:"نصاب سے زیادہ اہل خالص اثاثوں پر 2.5% زکوٰۃ کا تخمینہ لگائیں۔",
+solver:"ریاضی حل کرنے والا", solverDesc:"بنیادی ریاضیاتی مسائل حل کریں۔",
+algebra:"الجبرا انسائیکلوپیڈیا",
+algebraDesc:"الجبرا کے اہم تصورات سیکھیں۔",
+tutorials:"ریاضی کے اسباق",
+tutorialsDesc:"آسان ریاضی کے اسباق سیکھیں۔",
+currency:"کرنسی کنورٹر",
+currencyDesc:"آن لائن شرح تبادلہ سے کرنسی تبدیل کریں۔",
+everyday:"روزمرہ کی ریاضی",
+everydayDesc:"فیصد، رعایت اور اوسط معلوم کریں۔",
+geometry:"جیومیٹری کیلکولیٹر",
+geometryDesc:"رقبہ اور محیط معلوم کریں۔",
+statistics:"شماریات اور امکان",
+statisticsDesc:"اعداد و شمار اور امکان کا تجزیہ کریں۔",
+calculus:"بنیادی کیلکولس",
+calculusDesc:"پاور رول سے مشتق معلوم کریں۔",
+inheritance:"اسلامی وراثت",
+inheritanceDesc:"سادہ تعلیمی تخمینہ۔ یہ مکمل فرائض کا حساب نہیں ہے۔",
+calculate:"حساب کریں", clear:"صاف کریں", ready:"تیار",
+totalLand:"کل زمین", owners:"مالکان کی تعداد",
+yourShare:"آپ کے حصے کا فیصد",
+cash:"نقد رقم اور بچت", gold:"سونے اور چاندی کی قیمت",
+business:"کاروباری اثاثے", debts:"واجب الادا قرض",
+nisab:"نصاب کی قیمت", solve:"حل کریں",
+linear:"خطی مساوات", quadratic:"مربع مساوات",
+factor:"تجزیہ", formula:"الجبرا کے فارمولے",
+learn:"سیکھیں", addition:"جمع", fraction:"کسر",
+percentage:"فیصد", equation:"مساوات",
+from:"سے", to:"میں", convert:"تبدیل کریں",
+discount:"رعایت", average:"اوسط",
+square:"مربع", rectangle:"مستطیل",
+circle:"دائرہ", triangle:"مثلث",
+probability:"امکان", coefficient:"عدد a",
+power:"طاقت n", differentiate:"مشتق معلوم کریں",
+estate:"خالص ترکے کی رقم",
+spouse:"شریک حیات کے حصے کا کسر",
+sons:"بیٹوں کی تعداد", daughters:"بیٹیوں کی تعداد",
+dashboard:"ریاضی کے ٹولز",
+hero:"اسمارٹ ریاضی",
+heroDesc:"ریاضی سیکھیں، مسائل حل کریں اور اپنے اسمارٹ ریاضی معاون سے حساب کریں۔",
+footer:"MATHORA © 2026 | اسمارٹ ریاضی پلیٹ فارم"
+}
+
+};
+
+function applyMathoraLanguage(lang) {
+  if (!MATHORA_LANG[lang]) lang = "en";
+
+  currentMathoraLanguage = lang;
+
+  const t = MATHORA_LANG[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir =
+    (lang === "ar" || lang === "ur") ? "rtl" : "ltr";
+
+  document.body.dir = document.documentElement.dir;
+
+  document.querySelectorAll("[data-t]").forEach(element => {
+    const key = element.getAttribute("data-t");
+    if (t[key] !== undefined) {
+      element.textContent = t[key];
+    }
+  });
+
+  document.querySelectorAll("[data-tool-title]").forEach(element => {
+    const key = element.getAttribute("data-tool-title");
+    if (t[key] !== undefined) element.textContent = t[key];
+  });
+
+  document.querySelectorAll("[data-tool-desc]").forEach(element => {
+    const key = element.getAttribute("data-tool-desc");
+    if (t[key] !== undefined) element.textContent = t[key];
+  });
+
+  document.getElementById("heroTitle").textContent = t.hero;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("dashboardTitle").textContent = t.dashboard;
+  document.getElementById("footerText").textContent = t.footer;
+
+  localStorage.setItem("mathoraLanguage",lang);
+}
+
+document.getElementById("languageSelect").addEventListener("change",function(){
+  applyMathoraLanguage(this.value);
+});
+
+document.getElementById("languageSelect").value =
+  localStorage.getItem("mathoraLanguage") || "en";
+
+applyMathoraLanguage(
+  document.getElementById("languageSelect").value
+);
+
+</script>
+
+<!-- PART 8: FINAL TRANSLATION, PRINT AND FINISH -->
+
+<script>
+
+/* TRANSLATED PLACEHOLDERS AND MESSAGES */
+
+const MATHORA_EXTRA = {
+en: {
+enter:"Enter value", calculation:"Enter calculation",
+example:"Example: 25, 30, 40",
+invalid:"Please enter valid values.",
+result:"Result", answer:"Answer",
+total:"Total", net:"Net assets",
+below:"Your net assets are below Nisab.",
+error:"Something went wrong.",
+loading:"Loading...",
+cash:"Cash amount", amount:"Enter amount",
+length:"Enter length", width:"Enter width",
+radius:"Enter radius", height:"Enter height",
+price:"Enter original price",
+discount:"Enter discount percentage"
+},
+bn: {
+enter:"মান লিখুন", calculation:"হিসাব লিখুন",
+example:"উদাহরণ: ২৫, ৩০, ৪০",
+invalid:"সঠিক মান লিখুন।",
+result:"ফলাফল", answer:"উত্তর",
+total:"মোট", net:"নিট সম্পদ",
+below:"আপনার নিট সম্পদ নিসাবের নিচে।",
+error:"একটি সমস্যা হয়েছে।",
+loading:"লোড হচ্ছে...",
+cash:"নগদ টাকার পরিমাণ", amount:"পরিমাণ লিখুন",
+length:"দৈর্ঘ্য লিখুন", width:"প্রস্থ লিখুন",
+radius:"ব্যাসার্ধ লিখুন", height:"উচ্চতা লিখুন",
+price:"মূল দাম লিখুন",
+discount:"ছাড়ের শতকরা হার লিখুন"
+},
+es: {
+enter:"Introducir valor", calculation:"Introducir cálculo",
+example:"Ejemplo: 25, 30, 40",
+invalid:"Introduce valores válidos.",
+result:"Resultado", answer:"Respuesta",
+total:"Total", net:"Activos netos",
+below:"Tus activos netos están por debajo del Nisab.",
+error:"Ha ocurrido un error.",
+loading:"Cargando...",
+cash:"Cantidad de efectivo", amount:"Introducir cantidad",
+length:"Introducir longitud", width:"Introducir anchura",
+radius:"Introducir radio", height:"Introducir altura",
+price:"Introducir precio original",
+discount:"Introducir porcentaje de descuento"
+},
+ar: {
+enter:"أدخل القيمة", calculation:"أدخل العملية الحسابية",
+example:"مثال: 25، 30، 40",
+invalid:"أدخل قيماً صحيحة.",
+result:"النتيجة", answer:"الإجابة",
+total:"الإجمالي", net:"صافي الأصول",
+below:"صافي أصولك أقل من النصاب.",
+error:"حدث خطأ.",
+loading:"جار التحميل...",
+cash:"مبلغ النقد", amount:"أدخل المبلغ",
+length:"أدخل الطول", width:"أدخل العرض",
+radius:"أدخل نصف القطر", height:"أدخل الارتفاع",
+price:"أدخل السعر الأصلي",
+discount:"أدخل نسبة الخصم"
+},
+hi: {
+enter:"मान दर्ज करें", calculation:"गणना दर्ज करें",
+example:"उदाहरण: 25, 30, 40",
+invalid:"कृपया सही मान दर्ज करें।",
+result:"परिणाम", answer:"उत्तर",
+total:"कुल", net:"शुद्ध संपत्ति",
+below:"आपकी शुद्ध संपत्ति निसाब से कम है।",
+error:"एक त्रुटि हुई।",
+loading:"लोड हो रहा है...",
+cash:"नकद राशि", amount:"राशि दर्ज करें",
+length:"लंबाई दर्ज करें", width:"चौड़ाई दर्ज करें",
+radius:"त्रिज्या दर्ज करें", height:"ऊँचाई दर्ज करें",
+price:"मूल कीमत दर्ज करें",
+discount:"छूट प्रतिशत दर्ज करें"
+},
+ur: {
+enter:"قدر درج کریں", calculation:"حساب درج کریں",
+example:"مثال: 25، 30، 40",
+invalid:"براہ کرم درست قدر درج کریں۔",
+result:"نتیجہ", answer:"جواب",
+total:"کل", net:"خالص اثاثے",
+below:"آپ کے خالص اثاثے نصاب سے کم ہیں۔",
+error:"ایک خرابی پیش آئی۔",
+loading:"لوڈ ہو رہا ہے...",
+cash:"نقد رقم", amount:"رقم درج کریں",
+length:"لمبائی درج کریں", width:"چوڑائی درج کریں",
+radius:"رداس درج کریں", height:"اونچائی درج کریں",
+price:"اصل قیمت درج کریں",
+discount:"رعایت کا فیصد درج کریں"
+}
+};
+
+const MATHORA_PLACEHOLDERS = {
+sciInput:"calculation",
+landTotal:"amount",
+landOwners:"enter",
+landPercent:"enter",
+zCash:"cash",
+zGold:"amount",
+zBusiness:"amount",
+zDebt:"amount",
+zNisab:"amount",
+solverInput:"calculation",
+currencyAmount:"amount",
+everyNumber:"enter",
+everyPercent:"enter",
+originalPrice:"price",
+discountPercent:"discount",
+averageNumbers:"example",
+geoA:"length",
+geoB:"width",
+statsNumbers:"example",
+favorable:"amount",
+possible:"amount",
+estateAmount:"amount",
+spouseFraction:"enter",
+sons:"enter",
+daughters:"enter"
+};
+
+function updateMathoraExtraLanguage(lang) {
+  const extra = MATHORA_EXTRA[lang] || MATHORA_EXTRA.en;
+
+  Object.keys(MATHORA_PLACEHOLDERS).forEach(id => {
+    const input = document.getElementById(id);
+    if (input) {
+      const key = MATHORA_PLACEHOLDERS[id];
+      input.placeholder = extra[key] || extra.enter;
+    }
+  });
+
+  document.getElementById("sciResult").textContent = extra.ready || MATHORA_LANG[lang].ready;
+}
+
+const previousApplyMathoraLanguage = applyMathoraLanguage;
+
+applyMathoraLanguage = function(lang) {
+  previousApplyMathoraLanguage(lang);
+  updateMathoraExtraLanguage(lang);
+};
+
+/* PRINT AND SAVE AS PDF */
+
+function printMathora() {
+  window.print();
+}
+
+const printButton = document.createElement("button");
+printButton.className = "action-btn";
+printButton.textContent = "Print / Save PDF";
+printButton.onclick = printMathora;
+document.querySelector("main").appendChild(printButton);
+
+const printStyle = document.createElement("style");
+printStyle.textContent = `
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  header, .hero, #toolGrid,
+  .section-title, footer, .back-btn,
+  .action-btn, #languageSelect {
+    display: none !important;
+  }
+
+  .app-section {
+    display: none !important;
+    background: white !important;
+    color: black !important;
+    border: none !important;
+  }
+
+  .app-section.active {
+    display: block !important;
+  }
+
+  input, select {
+    color: black !important;
+    background: white !important;
+  }
+
+  .result {
+    color: black !important;
+    background: white !important;
+  }
+}
+`;
+document.head.appendChild(printStyle);
+
+/* FINAL UI ADJUSTMENTS */
+
+const finalStyle = document.createElement("style");
+finalStyle.textContent = `
+.scientific-keypad {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 6px;
+  max-width: 320px;
+  margin: 12px auto;
+}
+
+.scientific-keypad button {
+  min-width: 0;
+  height: 43px;
+  border-radius: 8px;
+  border: 1px solid #59658e;
+  background: #252d4d;
+  color: white;
+  font-size: 15px;
+}
+
+#sciInput {
+  width: 100%;
+  font-size: 19px;
+}
+
+@media(max-width:480px) {
+  .app-section {
+    padding: 13px;
+  }
+}
+`;
+document.head.appendChild(finalStyle);
+
+</script>
+
+<script>
+// MATHORA: SIMPLE SAVINGS ZAKAT CALCULATOR
+
+const SIMPLE_ZAKAT_NISAB_BDT = 107510.03;
+
+function setupSimpleZakat() {
+  const oldFields = [
+    "zGold",
+    "zBusiness",
+    "zDebt",
+    "zNisab"
+  ];
+
+  oldFields.forEach(id => {
+    const field = document.getElementById(id);
+    if (field) field.style.display = "none";
+
+    const label = document.querySelector('label[for="' + id + '"]');
+    if (label) label.style.display = "none";
+  });
+
+  const cash = document.getElementById("zCash");
+  if (cash) {
+    cash.placeholder = "Enter your total savings in BDT";
+
+    const label = document.querySelector('label[for="zCash"]');
+    if (label) label.textContent = "Your Total Savings (BDT)";
+
+    let note = document.getElementById("simpleZakatNote");
+
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "simpleZakatNote";
+      note.style.margin = "10px 0";
+      note.style.fontSize = "13px";
+      note.style.lineHeight = "1.6";
+      cash.insertAdjacentElement("afterend", note);
+    }
+
+    note.textContent =
+      "Silver Nisab estimate: ৳107,510.03. " +
+      "This is an indicative value dated 12 December 2026. " +
+      "Zakat is generally due after one lunar year.";
+  }
+}
+
+function calculateZakat() {
+  const savings = Number(
+    document.getElementById("zCash").value
+  );
+
+  const result = document.getElementById("zResult");
+
+  if (!Number.isFinite(savings) || savings < 0) {
+    result.textContent = "Please enter a valid savings amount.";
+    return;
+  }
+
+  if (savings < SIMPLE_ZAKAT_NISAB_BDT) {
+    result.textContent =
+      "Your savings: ৳" + savings.toLocaleString("en-BD") +
+      "\nSilver Nisab: ৳" +
+      SIMPLE_ZAKAT_NISAB_BDT.toLocaleString("en-BD", {
+        maximumFractionDigits: 2
+      }) +
+      "\nYour savings are below Nisab. Zakat is not due based on this amount.";
+    return;
+  }
+
+  const zakat = savings * 0.025;
+
+  result.textContent =
+    "Your savings: ৳" + savings.toLocaleString("en-BD") +
+    "\nSilver Nisab: ৳" +
+    SIMPLE_ZAKAT_NISAB_BDT.toLocaleString("en-BD", {
+      maximumFractionDigits: 2
+    }) +
+    "\nEstimated Zakat (2.5%): ৳" +
+    zakat.toLocaleString("en-BD", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) +
+    "\n\nThis estimate assumes the savings have met the lunar-year requirement.";
+}
+
+setupSimpleZakat();
+</script>
+
+<script>
+// MATHORA COMPLETE ZAKAT CALCULATOR
+
+(function () {
+
+const translations = {
+en: {
+title:"Complete Zakat Calculator",
+cash:"Cash and bank savings (BDT)",
+gold:"Gold value (BDT)",
+silver:"Silver value (BDT)",
+business:"Business goods and stock (BDT)",
+investment:"Investments (BDT)",
+receivable:"Money owed to you (BDT)",
+debt:"Immediate payable debts (BDT)",
+rate:"Current 22K gold price per gram (BDT)",
+year:"My eligible assets have been held for one lunar year",
+button:"Calculate Total Zakat",
+note:"Enter asset values in BDT. Enter the current 22K gold price per gram to calculate the gold Nisab.",
+invalid:"Please enter valid non-negative amounts.",
+nisab:"Gold Nisab",
+assets:"Total eligible assets",
+net:"Net zakatable wealth",
+zakat:"Estimated Zakat (2.5%)",
+below:"Below Nisab: Zakat is not due based on these entries.",
+yearno:"The lunar-year condition is not confirmed. Check before paying.",
+rateerror:"Enter the current gold price per gram."
+},
+bn: {
+title:"সম্পূর্ণ যাকাত ক্যালকুলেটর",
+cash:"নগদ টাকা ও ব্যাংকের সঞ্চয় (টাকা)",
+gold:"স্বর্ণের মূল্য (টাকা)",
+silver:"রূপার মূল্য (টাকা)",
+business:"ব্যবসার পণ্য ও মজুত (টাকা)",
+investment:"বিনিয়োগ (টাকা)",
+receivable:"অন্যের কাছে পাওনা টাকা (টাকা)",
+debt:"তাৎক্ষণিক পরিশোধযোগ্য ঋণ (টাকা)",
+rate:"বর্তমান ২২ ক্যারেট স্বর্ণের দাম প্রতি গ্রাম (টাকা)",
+year:"আমার যাকাতযোগ্য সম্পদ এক চন্দ্রবছর ধরে আছে",
+button:"মোট যাকাত হিসাব করুন",
+note:"সব সম্পদের মূল্য টাকায় লিখুন। স্বর্ণের নিসাব হিসাবের জন্য বর্তমান ২২ ক্যারেট স্বর্ণের প্রতি গ্রামের দাম লিখুন।",
+invalid:"সঠিক অঋণাত্মক সংখ্যা লিখুন।",
+nisab:"স্বর্ণের নিসাব",
+assets:"মোট যাকাতযোগ্য সম্পদ",
+net:"ঋণ বাদে নিট সম্পদ",
+zakat:"আনুমানিক যাকাত (২.৫%)",
+below:"নিসাব পূর্ণ হয়নি। দেওয়া তথ্য অনুযায়ী যাকাত প্রযোজ্য নয়।",
+yearno:"এক চন্দ্রবছরের শর্ত নিশ্চিত করা হয়নি। পরিশোধের আগে যাচাই করুন।",
+rateerror:"প্রতি গ্রাম স্বর্ণের বর্তমান দাম লিখুন।"
+},
+es: {
+title:"Calculadora completa de Zakat",
+cash:"Efectivo y ahorros bancarios (BDT)",
+gold:"Valor del oro (BDT)",
+silver:"Valor de la plata (BDT)",
+business:"Bienes y existencias comerciales (BDT)",
+investment:"Inversiones (BDT)",
+receivable:"Dinero que te deben (BDT)",
+debt:"Deudas inmediatas (BDT)",
+rate:"Precio actual del oro de 22K por gramo (BDT)",
+year:"Mis bienes elegibles se han mantenido durante un año lunar",
+button:"Calcular Zakat total",
+note:"Introduce los valores en BDT y el precio actual del oro de 22K por gramo.",
+invalid:"Introduce cantidades válidas.",
+nisab:"Nisab de oro",
+assets:"Activos elegibles totales",
+net:"Patrimonio neto sujeto a Zakat",
+zakat:"Zakat estimado (2,5%)",
+below:"Por debajo del Nisab.",
+yearno:"No se ha confirmado el requisito del año lunar.",
+rateerror:"Introduce el precio actual del oro por gramo."
+},
+ar: {
+title:"حاسبة الزكاة الشاملة",
+cash:"النقد والمدخرات البنكية (BDT)",
+gold:"قيمة الذهب (BDT)",
+silver:"قيمة الفضة (BDT)",
+business:"بضائع ومخزون التجارة (BDT)",
+investment:"الاستثمارات (BDT)",
+receivable:"الأموال المستحقة لك (BDT)",
+debt:"الديون المستحقة فوراً (BDT)",
+rate:"سعر غرام الذهب عيار 22 الحالي (BDT)",
+year:"مر عام قمري على أموالي المؤهلة للزكاة",
+button:"احسب إجمالي الزكاة",
+note:"أدخل قيم الأصول بالتاكا وسعر غرام الذهب الحالي لحساب النصاب.",
+invalid:"أدخل مبالغ صحيحة.",
+nisab:"نصاب الذهب",
+assets:"إجمالي الأصول المؤهلة",
+net:"صافي الأموال الخاضعة للزكاة",
+zakat:"الزكاة التقديرية (2.5%)",
+below:"الأموال أقل من النصاب.",
+yearno:"لم يتم تأكيد شرط مرور سنة قمرية.",
+rateerror:"أدخل سعر غرام الذهب الحالي."
+},
+hi: {
+title:"पूर्ण ज़कात कैलकुलेटर",
+cash:"नकद और बैंक बचत (BDT)",
+gold:"सोने का मूल्य (BDT)",
+silver:"चाँदी का मूल्य (BDT)",
+business:"व्यापार का सामान और स्टॉक (BDT)",
+investment:"निवेश (BDT)",
+receivable:"आपको मिलने वाली रकम (BDT)",
+debt:"तुरंत चुकाने योग्य ऋण (BDT)",
+rate:"22K सोने की वर्तमान कीमत प्रति ग्राम (BDT)",
+year:"मेरी योग्य संपत्ति एक चंद्र वर्ष से मेरे पास है",
+button:"कुल ज़कात की गणना करें",
+note:"सभी संपत्तियों का मूल्य BDT में दर्ज करें।",
+invalid:"कृपया सही राशि दर्ज करें।",
+nisab:"सोने का निसाब",
+assets:"कुल योग्य संपत्ति",
+net:"शुद्ध ज़कात योग्य संपत्ति",
+zakat:"अनुमानित ज़कात (2.5%)",
+below:"निसाब से कम।",
+yearno:"चंद्र वर्ष की शर्त की पुष्टि नहीं हुई है।",
+rateerror:"प्रति ग्राम सोने की वर्तमान कीमत दर्ज करें।"
+},
+ur: {
+title:"مکمل زکوٰۃ کیلکولیٹر",
+cash:"نقد رقم اور بینک کی بچت (BDT)",
+gold:"سونے کی قیمت (BDT)",
+silver:"چاندی کی قیمت (BDT)",
+business:"کاروباری سامان اور اسٹاک (BDT)",
+investment:"سرمایہ کاری (BDT)",
+receivable:"آپ کو ملنے والی رقم (BDT)",
+debt:"فوری واجب الادا قرض (BDT)",
+rate:"22 قیراط سونے کی موجودہ قیمت فی گرام (BDT)",
+year:"میرے قابل زکوٰۃ اثاثے ایک قمری سال سے موجود ہیں",
+button:"کل زکوٰۃ کا حساب کریں",
+note:"تمام اثاثوں کی قیمت BDT میں درج کریں۔",
+invalid:"درست رقم درج کریں۔",
+nisab:"سونے کا نصاب",
+assets:"کل قابل زکوٰۃ اثاثے",
+net:"خالص قابل زکوٰۃ مال",
+zakat:"تخمینی زکوٰۃ (2.5%)",
+below:"نصاب سے کم۔",
+yearno:"قمری سال کی شرط کی تصدیق نہیں ہوئی۔",
+rateerror:"فی گرام سونے کی موجودہ قیمت درج کریں۔"
+}
+};
+
+const fields = [
+["zcCash","cash"],
+["zcGold","gold"],
+["zcSilver","silver"],
+["zcBusiness","business"],
+["zcInvestment","investment"],
+["zcReceivable","receivable"],
+["zcDebt","debt"],
+["zcGoldRate","rate"]
+];
+
+function addCalculator() {
+  const section = document.getElementById("zakat");
+  if (!section || document.getElementById("completeZakatBox")) return;
+
+  ["zCash","zGold","zBusiness","zDebt","zNisab"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.display = "none";
+      const label = document.querySelector('label[for="' + id + '"]');
+      if (label) label.style.display = "none";
+    }
+  });
+
+  section.querySelectorAll("button").forEach(btn => {
+    btn.style.display = "none";
+  });
+
+  const box = document.createElement("div");
+  box.id = "completeZakatBox";
+
+  box.innerHTML = `
+    <h3 id="zcTitle"></h3>
+    <p id="zcNote"></p>
+    <div id="zcFields"></div>
+    <label style="display:block;margin:12px 0">
+      <input type="checkbox" id="zcYear">
+      <span id="zcYearLabel"></span>
+    </label>
+    <button type="button" id="zcCalculate" class="action-btn"></button>
+    <div id="zcOutput" class="result" style="white-space:pre-line;margin-top:15px"></div>
+  `;
+
+  section.appendChild(box);
+
+  const fieldsBox = box.querySelector("#zcFields");
+
+  fields.forEach(([id,key]) => {
+    const wrap = document.createElement("div");
+    wrap.style.margin = "12px 0";
+
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.id = id + "Label";
+
+    const input = document.createElement("input");
+    input.id = id;
+    input.type = "number";
+    input.min = "0";
+    input.step = "any";
+    input.placeholder = "0";
+    input.style.width = "100%";
+
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    fieldsBox.appendChild(wrap);
+  });
+
+  function render() {
+    const lang = translations[currentMathoraLanguage]
+      ? currentMathoraLanguage : "en";
+    const t = translations[lang];
+
+    document.getElementById("zcTitle").textContent = t.title;
+    document.getElementById("zcNote").textContent = t.note;
+    document.getElementById("zcYearLabel").textContent = t.year;
+    document.getElementById("zcCalculate").textContent = t.button;
+
+    fields.forEach(([id,key]) => {
+      document.getElementById(id + "Label").textContent = t[key];
+    });
+
+    box.dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
+  }
+
+  window.renderCompleteZakat = render;
+  render();
+
+  document.getElementById("zcCalculate").onclick = calculateCompleteZakat;
+}
+
+function calculateCompleteZakat() {
+  const lang = translations[currentMathoraLanguage]
+    ? currentMathoraLanguage : "en";
+  const t = translations[lang];
+
+  const values = fields.map(([id]) =>
+    Number(document.getElementById(id).value || 0)
+  );
+
+  const output = document.getElementById("zcOutput");
+
+  if (values.some(v => !Number.isFinite(v) || v < 0)) {
+    output.textContent = t.invalid;
+    return;
+  }
+
+  const [cash,gold,silver,business,investment,receivable,debt,goldRate] = values;
+
+  if (goldRate <= 0) {
+    output.textContent = t.rateerror;
+    return;
+  }
+
+  const nisab = goldRate * 87.48;
+  const total = cash + gold + silver + business +
+                investment + receivable;
+  const net = Math.max(0,total - debt);
+
+  output.textContent =
+    t.nisab + ": BDT " + nisab.toLocaleString("en-BD",{maximumFractionDigits:2}) +
+    "\n" + t.assets + ": BDT " + total.toLocaleString("en-BD",{maximumFractionDigits:2}) +
+    "\n" + t.net + ": BDT " + net.toLocaleString("en-BD",{maximumFractionDigits:2});
+
+  if (net < nisab) {
+    output.textContent += "\n" + t.below;
+    return;
+  }
+
+  if (!document.getElementById("zcYear").checked) {
+    output.textContent += "\n" + t.yearno;
+    return;
+  }
+
+  const zakat = net * 0.025;
+
+  output.textContent +=
+    "\n" + t.zakat + ": BDT " +
+    zakat.toLocaleString("en-BD",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded",addCalculator);
+} else {
+  addCalculator();
+}
+
+})();
+</script>
+
+</body>
+</html>

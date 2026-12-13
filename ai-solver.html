@@ -164,6 +164,98 @@ function previewImage(){
 }
 
 </script>
+ 
+ 
+<script type="module">
+import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
+
+const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+let mathEngine = null;
+
+async function loadMathAI() {
+  const status = document.getElementById("status");
+
+  if (!navigator.gpu) {
+    throw new Error("WebGPU is not supported in this browser.");
+  }
+
+  if (mathEngine) return mathEngine;
+
+  status.textContent = "Downloading AI model. Please wait...";
+
+  mathEngine = await CreateMLCEngine(MODEL, {
+    initProgressCallback: (progress) => {
+      status.textContent = progress.text;
+    }
+  });
+
+  status.textContent = "AI model is ready!";
+  return mathEngine;
+}
+
+window.solveMath = async function () {
+  const question = document.getElementById("question").value.trim();
+  const result = document.getElementById("result");
+  const status = document.getElementById("status");
+  const button = document.getElementById("solveButton");
+  const lang = document.getElementById("language").value;
+
+  const languageNames = {
+    en: "English",
+    bn: "Bengali",
+    es: "Spanish",
+    ar: "Arabic",
+    hi: "Hindi",
+    ur: "Urdu"
+  };
+
+  if (!question) {
+    status.textContent =
+      translations[lang].empty;
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "";
+  status.textContent = translations[lang].waiting;
+
+  try {
+    const engine = await loadMathAI();
+
+    const response = await engine.chat.completions.create({
+      messages: [
+        {
+          role: "system",
+          content:
+            "You are MATHORA, a mathematics tutor. Solve the problem carefully, show clear step-by-step working, verify calculations, and explain in " +
+            languageNames[lang] +
+            ". If uncertain, say so. Never invent a result."
+        },
+        {
+          role: "user",
+          content: question
+        }
+      ],
+      temperature: 0.2,
+      max_tokens: 900
+    });
+
+    result.textContent =
+      response.choices[0].message.content ||
+      "No solution returned.";
+
+    status.textContent = "Completed.";
+  } catch (error) {
+    console.error(error);
+    status.textContent = "AI Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
+
 </body>
 </html>
 

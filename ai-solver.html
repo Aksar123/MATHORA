@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATHORA AI Math Solver</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d20;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+.container{max-width:850px;margin:auto;padding:22px}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:32px;font-weight:800;color:#9b8cff}
+header p{color:#aeb9d5}
+.panel{
+ background:#121b35;border:1px solid #29375d;
+ border-radius:18px;padding:20px;margin:16px 0;
+}
+select,textarea,input,button{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #34446d;background:#0b142c;
+ color:white;font-size:15px;margin-top:10px;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ background:linear-gradient(100deg,#7655ed,#267bea);
+ border:0;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.upload{
+ display:block;text-align:center;padding:20px;
+ border:2px dashed #6575a8;border-radius:12px;
+ margin-top:12px;cursor:pointer;color:#c5caff;
+}
+#preview{max-width:100%;max-height:250px;margin-top:12px}
+#result{white-space:pre-wrap;line-height:1.8;color:#e2eaff}
+.small{color:#9eaccd;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="logo">MATHORA AI</div>
+ <h1 id="heading">AI Math Solver</h1>
+ <p id="subtitle">Solve mathematics step by step</p>
+</header>
+
+<div class="panel">
+ <label id="languageLabel">Choose Language</label>
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="bn">বাংলা</option>
+  <option value="es">Español</option>
+  <option value="ar">العربية</option>
+  <option value="hi">हिन्दी</option>
+  <option value="ur">اردو</option>
+ </select>
+</div>
+
+<div class="panel">
+ <h3 id="questionTitle">Enter Your Math Question</h3>
+ <textarea id="question" placeholder="Example: Solve 2x + 5 = 15"></textarea>
+
+ <label class="upload">
+  <span id="uploadText">📷 Upload Math Image</span>
+  <input type="file" id="image" accept="image/*"
+  capture="environment" hidden onchange="previewImage()">
+ </label>
+ <img id="preview" hidden>
+
+ <button id="solveButton" onclick="solveMath()">Solve Math</button>
+ <p class="small" id="status">Local AI will be loaded when you start.</p>
+</div>
+
+<div class="panel">
+ <h3 id="answerTitle">Solution</h3>
+ <div id="result">Your solution will appear here.</div>
+</div>
+</div>
+  
+<script>
+const translations = {
+ en:{
+  heading:"AI Math Solver",subtitle:"Solve mathematics step by step",
+  language:"Choose Language",question:"Enter Your Math Question",
+  placeholder:"Example: Solve 2x + 5 = 15",
+  upload:"📷 Upload Math Image",solve:"Solve Math",
+  answer:"Solution",waiting:"Preparing your question...",
+  empty:"Please enter a question or upload an image.",
+  error:"Something went wrong. Please try again."
+ },
+ bn:{
+  heading:"এআই গণিত সমাধানকারী",subtitle:"ধাপে ধাপে গণিত সমাধান করুন",
+  language:"ভাষা নির্বাচন করুন",question:"গণিতের প্রশ্ন লিখুন",
+  placeholder:"উদাহরণ: 2x + 5 = 15 সমাধান করুন",
+  upload:"📷 গণিতের ছবি আপলোড করুন",solve:"সমাধান করুন",
+  answer:"সমাধান",waiting:"আপনার প্রশ্ন প্রস্তুত হচ্ছে...",
+  empty:"প্রশ্ন লিখুন অথবা ছবি আপলোড করুন।",
+  error:"সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+ },
+ es:{
+  heading:"Solucionador de Matemáticas IA",subtitle:"Resuelve paso a paso",
+  language:"Elegir idioma",question:"Escribe tu pregunta",
+  placeholder:"Ejemplo: Resuelve 2x + 5 = 15",
+  upload:"📷 Subir imagen",solve:"Resolver",
+  answer:"Solución",waiting:"Preparando pregunta...",
+  empty:"Escribe una pregunta o sube una imagen.",
+  error:"Ocurrió un error. Inténtalo de nuevo."
+ },
+ ar:{
+  heading:"حل الرياضيات بالذكاء الاصطناعي",subtitle:"حل المسائل خطوة بخطوة",
+  language:"اختر اللغة",question:"اكتب سؤال الرياضيات",
+  placeholder:"مثال: حل 2x + 5 = 15",
+  upload:"📷 ارفع صورة المسألة",solve:"حل المسألة",
+  answer:"الحل",waiting:"جارٍ تجهيز السؤال...",
+  empty:"اكتب سؤالاً أو ارفع صورة.",
+  error:"حدث خطأ. حاول مرة أخرى."
+ },
+ hi:{
+  heading:"AI गणित समाधान",subtitle:"चरण-दर-चरण गणित हल करें",
+  language:"भाषा चुनें",question:"गणित का प्रश्न लिखें",
+  placeholder:"उदाहरण: 2x + 5 = 15 हल करें",
+  upload:"📷 गणित की तस्वीर अपलोड करें",solve:"हल करें",
+  answer:"समाधान",waiting:"प्रश्न तैयार हो रहा है...",
+  empty:"प्रश्न लिखें या तस्वीर अपलोड करें।",
+  error:"कुछ गलत हुआ। फिर कोशिश करें।"
+ },
+ ur:{
+  heading:"AI ریاضی حل کرنے والا",subtitle:"مرحلہ وار ریاضی حل کریں",
+  language:"زبان منتخب کریں",question:"ریاضی کا سوال لکھیں",
+  placeholder:"مثال: 2x + 5 = 15 حل کریں",
+  upload:"📷 سوال کی تصویر اپ لوڈ کریں",solve:"حل کریں",
+  answer:"حل",waiting:"سوال تیار ہو رہا ہے...",
+  empty:"سوال لکھیں یا تصویر اپ لوڈ کریں۔",
+  error:"کچھ غلط ہوا۔ دوبارہ کوشش کریں۔"
+ }
+};
+
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=["ar","ur"].includes(lang)?"rtl":"ltr";
+ document.getElementById("heading").textContent=t.heading;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("languageLabel").textContent=t.language;
+ document.getElementById("questionTitle").textContent=t.question;
+ document.getElementById("question").placeholder=t.placeholder;
+ document.getElementById("uploadText").textContent=t.upload;
+ document.getElementById("solveButton").textContent=t.solve;
+ document.getElementById("answerTitle").textContent=t.answer;
+}
+
+function previewImage(){
+ const file=document.getElementById("image").files[0];
+ const preview=document.getElementById("preview");
+ if(!file){preview.hidden=true;return;}
+ if(!file.type.startsWith("image/"))return;
+ preview.src=URL.createObjectURL(file);
+ preview.hidden=false;
+}
+
+</script>
+</body>
+</html>
+
+

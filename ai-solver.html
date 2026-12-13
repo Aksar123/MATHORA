@@ -3,167 +3,281 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MATHORA AI Math Solver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHORA - Math Solver</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;min-height:100vh;
+ margin:0;padding:20px;
  font-family:Arial,sans-serif;color:#fff;
  background:linear-gradient(135deg,#080d20,#17113a,#101d3d);
+ min-height:100vh
 }
-.container{max-width:750px;margin:35px auto}
-.header{text-align:center;margin-bottom:28px}
-.logo{font-size:34px;font-weight:800;color:#a78bfa}
-.subtitle{color:#b9bfd5}
+.container{max-width:850px;margin:25px auto}
+header{text-align:center;margin-bottom:25px}
+.logo{font-size:36px;font-weight:900;color:#a78bfa}
+header p{color:#aab4d0}
 .card{
  background:#151d35;border:1px solid #343e62;
- border-radius:20px;padding:22px;margin-bottom:18px;
- box-shadow:0 15px 40px #0005;
+ padding:22px;border-radius:18px;margin-bottom:18px
 }
-label{display:block;margin:14px 0 8px;font-weight:bold}
-select,textarea,input{
- width:100%;padding:13px;border-radius:10px;
+label{display:block;margin:15px 0 8px;font-weight:bold}
+select,input,textarea{
+ width:100%;padding:14px;border-radius:10px;
  border:1px solid #455174;background:#0d1429;
- color:white;font-size:16px;
+ color:white;font-size:16px
 }
-textarea{min-height:125px;resize:vertical}
+textarea{min-height:110px;resize:vertical}
 button{
- width:100%;padding:15px;margin-top:15px;
- border:0;border-radius:11px;
+ padding:14px;border:0;border-radius:10px;
  background:linear-gradient(90deg,#7c3aed,#2563eb);
- color:white;font-size:17px;font-weight:bold;
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer
 }
-button:disabled{opacity:.5}
-#status{color:#c4b5fd;margin-top:15px;line-height:1.5}
+.mainbtn{width:100%;margin-top:16px}
+button:active{transform:scale(.99)}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.examples button{font-size:13px;padding:9px;background:#29345a}
 #result{
- white-space:pre-wrap;line-height:1.7;
- color:#e2e8f0;margin-top:15px;
+ display:none;margin-top:20px;padding:18px;
+ background:#0d1429;border:1px solid #47517a;
+ border-radius:12px;line-height:1.8;white-space:pre-wrap;
+ overflow-wrap:anywhere
 }
-#preview{max-width:100%;display:none;margin-top:12px;border-radius:12px}
-.footer{text-align:center;color:#8994b5;font-size:13px}
+#status{color:#c4b5fd;margin-top:12px}
+.footer{text-align:center;color:#8d98b9;font-size:13px;margin:25px}
+.small{font-size:13px;color:#9ca9c9;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="container">
- <div class="header">
-  <div class="logo">MATHORA</div>
-  <h1>AI Math Solver</h1>
-  <p class="subtitle">Your personal mathematics assistant</p>
+<header>
+ <div class="logo">MATHORA</div>
+ <h1 id="heading">Math Solver</h1>
+ <p id="tagline">Your smart mathematics assistant</p>
+</header>
+
+<div class="card">
+ <label id="langLabel">Language</label>
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="bn">বাংলা</option>
+  <option value="es">Español</option>
+  <option value="ar">العربية</option>
+  <option value="hi">हिन्दी</option>
+  <option value="ur">اردو</option>
+ </select>
+
+ <label id="questionLabel">Enter your math question</label>
+ <textarea id="question" placeholder="Example: Solve 2x + 5 = 15"></textarea>
+
+ <div class="examples">
+  <button onclick="put('2 + 2')">2 + 2</button>
+  <button onclick="put('2x + 5 = 15')">Equation</button>
+  <button onclick="put('25% of 200')">Percentage</button>
+  <button onclick="put('sqrt(144)')">Square root</button>
+  <button onclick="put('sin(30)')">Trigonometry</button>
  </div>
 
- <div class="card">
-  <label for="language">Select Language</label>
-  <select id="language">
-   <option value="English">English</option>
-   <option value="Bengali">বাংলা</option>
-   <option value="Spanish">Español</option>
-   <option value="Arabic">العربية</option>
-   <option value="Hindi">हिन्दी</option>
-   <option value="Urdu">اردو</option>
-  </select>
-
-  <label for="question">Write Your Math Question</label>
-  <textarea id="question" placeholder="Example: Solve 2x + 5 = 15"></textarea>
-
-  <label for="image">Upload Math Image</label>
-  <input id="image" type="file" accept="image/*">
-  <img id="preview" alt="Math image preview">
-
-  <button id="solveButton" onclick="solveMath()">Solve Math</button>
-  <div id="status">AI model has not loaded yet. Press Solve Math to start.</div>
-  <div id="result"></div>
- </div>
- <div class="footer">MATHORA AI • Runs in your browser</div>
+ <button class="mainbtn" id="solveButton" onclick="solve()">Solve Math</button>
+ <div id="status"></div>
+ <div id="result"></div>
 </div>
 
-<script type="module">
-import {CreateMLCEngine} from
- "https://esm.run/@mlc-ai/web-llm";
+<div class="card">
+ <h3 id="topicsTitle">Supported topics</h3>
+ <p class="small">
+ Basic arithmetic • Algebra • Linear equations • Percentage •
+ Fractions • Geometry formulas • Trigonometry • Powers •
+ Square roots • Basic derivatives
+ </p>
+ <p class="small" id="note">
+ This is a free browser-based math engine, not a generative AI model.
+ Some advanced or ambiguous problems may not be supported.
+ </p>
+</div>
+<div class="footer">MATHORA © Math Tools</div>
+</div>
 
-const MODEL="SmolLM2-360M-Instruct-q4f32_1-MLC";
-let engine=null;
-let loading=null;
+<script>
+const words={
+en:{
+heading:"Math Solver",tag:"Your smart mathematics assistant",
+lang:"Language",question:"Enter your math question",
+placeholder:"Example: Solve 2x + 5 = 15",
+solve:"Solve Math",topics:"Supported topics",
+ready:"Ready to solve.",empty:"Please enter a math question.",
+answer:"Answer",steps:"Steps",error:"Could not understand this question. Try a supported example.",
+note:"This is a free browser-based math engine, not a generative AI model. Some advanced or ambiguous problems may not be supported."
+},
+bn:{
+heading:"গণিত সমাধানকারী",tag:"আপনার স্মার্ট গণিত সহকারী",
+lang:"ভাষা",question:"আপনার গণিতের প্রশ্ন লিখুন",
+placeholder:"উদাহরণ: 2x + 5 = 15 সমাধান করো",
+solve:"সমাধান করুন",topics:"যেসব বিষয় সমর্থিত",
+ready:"সমাধানের জন্য প্রস্তুত।",empty:"প্রথমে একটি প্রশ্ন লিখুন।",
+answer:"উত্তর",steps:"ধাপে ধাপে সমাধান",
+error:"প্রশ্নটি বুঝতে পারিনি। সমর্থিত উদাহরণ দিয়ে চেষ্টা করুন।",
+note:"এটি একটি ফ্রি ব্রাউজারভিত্তিক গণিত ইঞ্জিন, জেনারেটিভ AI নয়। কিছু জটিল প্রশ্ন সমর্থিত নাও হতে পারে।"
+},
+es:{
+heading:"Solucionador Matemático",tag:"Tu asistente de matemáticas",
+lang:"Idioma",question:"Escribe tu problema matemático",
+placeholder:"Ejemplo: 2x + 5 = 15",
+solve:"Resolver",topics:"Temas compatibles",
+ready:"Listo para resolver.",empty:"Escribe una pregunta.",
+answer:"Respuesta",steps:"Pasos",error:"No se pudo entender el problema.",
+note:"Motor matemático gratuito, no es un modelo de IA generativa."
+},
+ar:{
+heading:"حل الرياضيات",tag:"مساعدك الرياضي الذكي",
+lang:"اللغة",question:"اكتب مسألة الرياضيات",
+placeholder:"مثال: 2x + 5 = 15",
+solve:"حل المسألة",topics:"المواضيع المدعومة",
+ready:"جاهز للحل",empty:"اكتب مسألة أولاً",
+answer:"الإجابة",steps:"الخطوات",error:"تعذر فهم المسألة.",
+note:"هذه أداة رياضية مجانية وليست نموذج ذكاء اصطناعي توليدي."
+},
+hi:{
+heading:"गणित समाधान",tag:"आपका गणित सहायक",
+lang:"भाषा",question:"अपना गणित प्रश्न लिखें",
+placeholder:"उदाहरण: 2x + 5 = 15",
+solve:"हल करें",topics:"समर्थित विषय",
+ready:"हल करने के लिए तैयार।",empty:"पहले प्रश्न लिखें।",
+answer:"उत्तर",steps:"चरण",error:"प्रश्न समझ नहीं आया।",
+note:"यह एक मुफ्त गणित इंजन है, जनरेटिव AI मॉडल नहीं।"
+},
+ur:{
+heading:"ریاضی حل کرنے والا",tag:"آپ کا ریاضی معاون",
+lang:"زبان",question:"اپنا ریاضی کا سوال لکھیں",
+placeholder:"مثال: 2x + 5 = 15",
+solve:"حل کریں",topics:"معاون موضوعات",
+ready:"حل کے لیے تیار۔",empty:"پہلے سوال لکھیں۔",
+answer:"جواب",steps:"مراحل",error:"سوال سمجھ نہیں آیا۔",
+note:"یہ ایک مفت ریاضی انجن ہے، جنریٹو AI ماڈل نہیں۔"
+}
+};
 
-const statusBox=document.getElementById("status");
-const resultBox=document.getElementById("result");
-const solveButton=document.getElementById("solveButton");
-
-document.getElementById("image").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- const preview=document.getElementById("preview");
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
- statusBox.textContent=
- "Image preview ready. Image math recognition is not available yet.";
-});
-
-async function loadAI(){
- if(engine)return engine;
- if(loading)return loading;
-
- loading=CreateMLCEngine(MODEL,{
-  initProgressCallback:(progress)=>{
-   statusBox.textContent=
-    progress.text || "Downloading AI model...";
+function changeLanguage(){
+ const w=words[document.getElementById("language").value];
+ document.getElementById("heading").textContent=w.heading;
+ document.getElementById("tagline").textContent=w.tag;
+ document.getElementById("langLabel").textContent=w.lang;
+ document.getElementById("questionLabel").textContent=w.question;
+ document.getElementById("question").placeholder=w.placeholder;
+ document.getElementById("solveButton").textContent=w.solve;
+ document.getElementById("topicsTitle").textContent=w.topics;
+ document.getElementById("note").textContent=w.note;
+ document.getElementById("status").textContent=w.ready;
+}
+function put(value){
+ document.getElementById("question").value=value;
+}
+function clean(s){
+ return s.toLowerCase().replace(/×/g,"*").replace(/÷/g,"/")
+ .replace(/−/g,"-").replace(/π/g,"pi").replace(/√/g,"sqrt")
+ .replace(/\s+/g," ").trim();
+}
+function fmt(n){
+ if(!Number.isFinite(n))throw Error("Invalid result");
+ return Number(n.toPrecision(12)).toString();
+}
+function arithmetic(s){
+ let x=s.replace(/(\d+(?:\.\d+)?)% of (\d+(?:\.\d+)?)/i,
+ (_,a,b)=>`(${a}/100*${b})`);
+ x=x.replace(/(\d+(?:\.\d+)?)%/g,"($1/100)");
+ if(!/^[0-9+\-*/().,\s%^a-z]+$/i.test(x))throw Error();
+ x=x.replace(/\^/g,"**");
+ const allowed={
+  pi:Math.PI,e:Math.E,
+  sqrt:Math.sqrt,abs:Math.abs,sin:v=>Math.sin(v*Math.PI/180),
+  cos:v=>Math.cos(v*Math.PI/180),tan:v=>Math.tan(v*Math.PI/180),
+  log:Math.log10,ln:Math.log,round:Math.round,
+  floor:Math.floor,ceil:Math.ceil
+ };
+ const names=Object.keys(allowed);
+ const fn=Function(...names,
+  '"use strict";return ('+x+');');
+ const result=fn(...names.map(k=>allowed[k]));
+ if(typeof result!=="number"||!Number.isFinite(result))throw Error();
+ return result;
+}
+function linearEquation(s){
+ const sides=s.split("=");
+ if(sides.length!==2)throw Error();
+ function coefficients(side){
+  side=side.replace(/-/g,"+-").replace(/^\+/,"");
+  let a=0,b=0;
+  for(let term of side.split("+")){
+   term=term.trim();if(!term)continue;
+   if(term.includes("x")){
+    let c=term.replace("x","").trim();
+    if(c===""||c==="+")c="1";
+    if(c==="-")c="-1";
+    a+=Number(c);
+   }else b+=Number(term);
   }
- });
+  return [a,b];
+ }
+ const [a,b]=coefficients(sides[0]);
+ const [c,d]=coefficients(sides[1]);
+ const coefficient=a-c,constant=d-b;
+ if(Math.abs(coefficient)<1e-12)throw Error();
+ return {x:constant/coefficient,a,b,c,d,coefficient,constant};
+}
+function solve(){
+ const q=clean(document.getElementById("question").value);
+ const lang=document.getElementById("language").value;
+ const w=words[lang];
+ const result=document.getElementById("result");
+ const status=document.getElementById("status");
+ result.style.display="none";
+ if(!q){status.textContent=w.empty;return;}
+ status.textContent=w.ready;
  try{
-  engine=await loading;
-  statusBox.textContent="AI model loaded successfully. Solving...";
-  return engine;
- }catch(error){
-  loading=null;
-  throw error;
+  let answer="",steps="";
+  if(q.includes("=")&&q.includes("x")){
+   const v=linearEquation(q);
+   answer="x = "+fmt(v.x);
+   steps=
+    "1. Original equation: "+q+"\n"+
+    "2. Move x terms to one side and constants to the other.\n"+
+    "3. Collect coefficients: "+fmt(v.coefficient)+"x = "+fmt(v.constant)+"\n"+
+    "4. Divide both sides by "+fmt(v.coefficient)+".\n"+
+    "5. x = "+fmt(v.x);
+  }else if(q.startsWith("differentiate ")){
+   const expr=q.replace("differentiate ","").replace(/\s/g,"");
+   const match=expr.match(/^([+-]?\d*\.?\d*)x\^(\d+)$/);
+   if(!match)throw Error();
+   let a=match[1];if(a===""||a==="+")a=1;if(a==="-")a=-1;
+   const n=Number(match[2]),coef=Number(a)*n;
+   answer="f'(x) = "+fmt(coef)+(n-1===0?"":"x^"+(n-1));
+   steps="Power rule: d(ax^n)/dx = a × n × x^(n-1).\n"+
+    "Coefficient: "+a+" × "+n+" = "+coef;
+  }else if(q.startsWith("area of circle ")){
+   const r=Number(q.replace("area of circle ",""));
+   if(!(r>0))throw Error();
+   answer="Area = "+fmt(Math.PI*r*r);
+   steps="Formula: Area = πr²\n= π × "+r+"²";
+  }else if(q.startsWith("circumference of circle ")){
+   const r=Number(q.replace("circumference of circle ",""));
+   if(!(r>0))throw Error();
+   answer="Circumference = "+fmt(2*Math.PI*r);
+   steps="Formula: C = 2πr\n= 2 × π × "+r;
+  }else{
+   const n=arithmetic(q);
+   answer=fmt(n);
+   steps="1. Expression: "+q+"\n2. Apply standard arithmetic operations.\n3. Result: "+fmt(n);
+  }
+  result.textContent=w.answer+": "+answer+"\n\n"+w.steps+":\n"+steps;
+  result.style.display="block";
+  status.textContent=w.ready;
+ }catch(e){
+  status.textContent=w.error;
+  result.textContent="";
  }
 }
-
-window.solveMath=async function(){
- const question=document.getElementById("question").value.trim();
- const language=document.getElementById("language").value;
-
- if(!question){
-  statusBox.textContent="Please write a math question first.";
-  return;
- }
-
- solveButton.disabled=true;
- resultBox.textContent="";
- statusBox.textContent="Starting AI model...";
-
- try{
-  const ai=await loadAI();
-  statusBox.textContent="Solving your question...";
-
-  const response=await ai.chat.completions.create({
-   messages:[
-    {
-     role:"system",
-     content:
-      "You are MATHORA, a mathematics tutor. Answer in "+
-      language+". Solve the math problem carefully. "+
-      "Show clear step-by-step working and the final answer. "+
-      "If uncertain, say so. Do not invent calculations."
-    },
-    {role:"user",content:question}
-   ],
-   temperature:0.2,
-   max_tokens:700
-  });
-
-  resultBox.textContent=
-   response.choices[0]?.message?.content ||
-   "No answer returned. Please try again.";
-
-  statusBox.textContent="Finished.";
- }catch(error){
-  console.error(error);
-  statusBox.textContent="AI Error: "+error.message;
- }finally{
-  solveButton.disabled=false;
- }
-};
+changeLanguage();
 </script>
 </body>
 </html>

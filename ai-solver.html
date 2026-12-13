@@ -3,397 +3,503 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1c">
 <title>MATHORA AI Math Solver</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
-header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#171d42,#29205b)}
-header h1{margin:0;font-size:30px;color:#a99aff}
-header p{color:#c4c8e7}
-main{max-width:850px;margin:22px auto;padding:15px}
-.card{background:#121a30;border:1px solid #293657;border-radius:18px;padding:20px;margin-bottom:17px}
-label{display:block;margin:12px 0 8px;color:#bfc9f0}
-select,textarea,input{width:100%;padding:13px;border-radius:10px;border:1px solid #344365;background:#0b1225;color:white;font-size:16px}
-textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:10px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer}
-.primary{background:linear-gradient(90deg,#7657f5,#397be9);color:white;width:100%;margin-top:14px}
-.secondary{background:#263453;color:white;margin-top:10px}
-.result{white-space:pre-wrap;line-height:1.7;background:#0a1328;border-radius:12px;padding:15px;margin-top:12px;overflow-wrap:anywhere}
-h2{color:#a99aff;font-size:20px}
-.topic{display:inline-block;background:#202b49;padding:8px 11px;border-radius:20px;margin:4px;font-size:13px}
-.muted{color:#aeb9d9;font-size:13px;line-height:1.6}
+body{
+ margin:0;background:#090d1c;color:#f4f5ff;
+ font-family:Arial,sans-serif;padding:18px;
+}
+.container{max-width:850px;margin:auto}
+.header{text-align:center;padding:24px 10px}
+.logo{font-size:30px;font-weight:800;color:#9b8cff}
+.subtitle{color:#aab0ca;font-size:14px}
+.card{
+ background:#121a30;border:1px solid #293451;
+ border-radius:18px;padding:20px;margin-bottom:16px;
+}
+h2{font-size:19px;margin-top:0}
+label{display:block;margin:14px 0 8px;color:#c8cce0}
+select,input,textarea{
+ width:100%;padding:14px;border-radius:11px;
+ border:1px solid #354363;background:#0b1225;
+ color:white;font-size:16px;outline:none;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+ border:0;border-radius:11px;padding:14px 18px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+.primary{
+ width:100%;margin-top:16px;color:white;
+ background:linear-gradient(100deg,#6856ed,#287eea);
+}
+.secondary{background:#263552;color:white;margin-top:10px}
+.result{
+ white-space:pre-wrap;line-height:1.8;
+ color:#e5e9ff;font-size:15px;overflow-wrap:anywhere;
+}
+.answer{color:#a99aff;font-size:19px;font-weight:bold}
+.small{font-size:12px;color:#9ca8c7;line-height:1.6}
+.status{color:#a99aff;font-size:13px;margin-top:12px}
+.footer{text-align:center;color:#7f89a8;font-size:12px;padding:20px}
 .hidden{display:none}
-footer{text-align:center;color:#8995b6;padding:25px}
 </style>
 </head>
+
 <body>
-<header>
-<h1>MATHORA</h1>
-<p id="tag"></p>
-</header>
+<div class="container">
 
-<main>
-<div class="card">
-<label id="languageLabel" for="language">Language</label>
-<select id="language">
-<option value="en">English</option>
-<option value="bn">বাংলা</option>
-<option value="es">Español</option>
-<option value="ar">العربية</option>
-<option value="hi">हिन्दी</option>
-<option value="ur">اردو</option>
-</select>
+ <div class="header">
+  <div class="logo">MATHORA</div>
+  <h1>AI Math Solver</h1>
+  <div class="subtitle">Solve mathematics with step-by-step guidance</div>
+ </div>
 
-<h2 id="heading"></h2>
-<label id="questionLabel" for="question"></label>
-<textarea id="question"></textarea>
-<button class="primary" id="solve"></button>
+ <div class="card">
+  <label id="languageLabel">Language</label>
+  <select id="language">
+   <option value="en">English</option>
+   <option value="bn">বাংলা</option>
+   <option value="es">Español</option>
+   <option value="ar">العربية</option>
+   <option value="hi">हिन्दी</option>
+   <option value="ur">اردو</option>
+  </select>
 
-<label id="imageLabel" for="image"></label>
-<input type="file" id="image" accept="image/*">
-<button class="secondary" id="readImage"></button>
-<p id="status" class="muted"></p>
+  <label id="categoryLabel">Math category</label>
+  <select id="category">
+   <option value="algebra">Algebra</option>
+   <option value="geometry">Geometry</option>
+   <option value="trig">Trigonometry</option>
+   <option value="calculus">Calculus</option>
+   <option value="statistics">Statistics</option>
+   <option value="basic">Fractions & Percentage</option>
+  </select>
+
+  <label id="questionLabel">Enter your math problem</label>
+  <textarea id="problem" placeholder="Example: 2*x+5=15"></textarea>
+
+  <div class="small" id="example">
+   Algebra: 2*x+5=15<br>
+   Geometry: circle r=5<br>
+   Trigonometry: sin(30)<br>
+   Calculus: diff: x^3+2*x<br>
+   Statistics: 2,4,6,8<br>
+   Percentage: 200*15%
+  </div>
+
+  <button class="primary" id="solveButton">Solve Math</button>
+
+  <label id="imageLabel">Or upload a math image</label>
+  <input type="file" id="imageInput" accept="image/*">
+
+  <button class="secondary" id="readImageButton">Read image</button>
+  <div class="status" id="status"></div>
+ </div>
+
+ <div class="card">
+  <h2 id="resultTitle">Solution</h2>
+  <div id="result" class="result">Your solution will appear here.</div>
+ </div>
+
+ <div class="card">
+  <h2 id="tutorialTitle">How to use</h2>
+  <div id="tutorial" class="result"></div>
+ </div>
+
+ <div class="footer">MATHORA • Free Browser-Based Math Tools</div>
 </div>
-
-<div class="card">
-<h2 id="answerTitle"></h2>
-<div id="answer" class="result">—</div>
-<h2 id="stepsTitle"></h2>
-<div id="steps" class="result">—</div>
-</div>
-
-<div class="card">
-<h2 id="topicsTitle"></h2>
-<div id="topics"></div>
-</div>
-
-<div class="card">
-<h2 id="tutorialTitle"></h2>
-<div id="tutorial"></div>
-</div>
-</main>
-<footer>MATHORA © 2026</footer>
 
 <script>
-const T={
+const translations={
 en:{
-tag:"Fast mathematics help without an AI model",
-heading:"Smart Math Solver",language:"Language",
-question:"Write your math question",
-placeholder:"Example: 2x + 5 = 15",
-image:"Upload a math image",solve:"Solve Math",
-read:"Read Image",answer:"Answer",steps:"Step-by-step solution",
-topics:"Supported mathematics",tutorial:"How to use MATHORA",
-status:"Ready. Enter a question or upload an image.",
-empty:"Please enter a question.",
-reading:"Reading image. First use may take time to load OCR.",
-detected:"Text detected. Check it and press Solve Math.",
-error:"Sorry, this question could not be solved. Try a simpler expression.",
-disclaimer:"Image reading uses OCR. Handwriting and complex mathematical notation may not be recognized correctly.",
-t1:"1. Type a math question in the question box.",
-t2:"2. You can solve arithmetic and simple linear equations.",
-t3:"3. For example: 2x + 5 = 15 or 25% of 200.",
-t4:"4. To solve a photo, upload an image and press Read Image.",
-t5:"5. Check the recognized text before solving. OCR may make mistakes.",
-t6:"6. This is a browser-based math engine, not a generative AI model.",
-t7:"7. Internet is needed the first time you use image reading."
+ language:"Language",category:"Math category",
+ question:"Enter your math problem",solve:"Solve Math",
+ image:"Or upload a math image",read:"Read image",
+ result:"Solution",tutorial:"How to use",
+ waiting:"Loading mathematics tools...",
+ loading:"Calculating...",
+ error:"Could not solve this problem. Check your input.",
+ answer:"Answer",steps:"Steps",
+ original:"Original problem",calculated:"Calculation",
+ final:"Final answer",ocr:"Reading image...",
+ noImage:"Please select an image first.",
+ noText:"Could not recognize the math. Try a clearer image.",
+ examples:"Examples",
+ tutorialText:[
+ "1. Select a mathematics category.",
+ "2. Enter your problem using the example format.",
+ "3. Press Solve Math.",
+ "4. For an image, upload it and press Read image.",
+ "5. Check the answer and calculation steps.",
+ "Use * for multiplication and ^ for powers."
+ ]
 },
 bn:{
-tag:"AI Model ছাড়াই দ্রুত গণিত সমাধান",
-heading:"স্মার্ট গণিত সমাধানকারী",language:"ভাষা",
-question:"গণিতের প্রশ্ন লিখুন",
-placeholder:"উদাহরণ: 2x + 5 = 15",
-image:"গণিতের ছবি আপলোড করুন",solve:"সমাধান করুন",
-read:"ছবি পড়ুন",answer:"উত্তর",steps:"ধাপে ধাপে সমাধান",
-topics:"সমর্থিত গণিত",tutorial:"MATHORA ব্যবহার করার নিয়ম",
-status:"প্রস্তুত। প্রশ্ন লিখুন অথবা ছবি দিন।",
-empty:"অনুগ্রহ করে একটি প্রশ্ন লিখুন।",
-reading:"ছবি পড়া হচ্ছে। প্রথমবার OCR লোড হতে সময় লাগতে পারে।",
-detected:"ছবি থেকে লেখা পাওয়া গেছে। দেখে Solve Math চাপুন।",
-error:"দুঃখিত, প্রশ্নটি সমাধান করা যায়নি। সহজ প্রশ্ন দিয়ে চেষ্টা করুন।",
-disclaimer:"ছবি পড়তে OCR ব্যবহার হয়। হাতের লেখা ও জটিল গণিতের চিহ্ন ভুল পড়তে পারে।",
-t1:"১. প্রশ্ন লেখার ঘরে গণিতের প্রশ্ন লিখুন।",
-t2:"২. সাধারণ হিসাব ও সহজ এক চলকের সমীকরণ সমাধান করতে পারবেন।",
-t3:"৩. উদাহরণ: 2x + 5 = 15 অথবা 200-এর 25%।",
-t4:"৪. ছবি থেকে অঙ্ক করতে ছবি আপলোড করে ছবি পড়ুন চাপুন।",
-t5:"৫. সমাধানের আগে ছবির লেখা পরীক্ষা করুন। OCR ভুল করতে পারে।",
-t6:"৬. এটি ব্রাউজারে চলা গণিত ইঞ্জিন, জেনারেটিভ AI নয়।",
-t7:"৭. ছবি পড়ার সুবিধা প্রথমবার ব্যবহারে ইন্টারনেট প্রয়োজন।"
+ language:"ভাষা",category:"অঙ্কের বিভাগ",
+ question:"তোমার অঙ্ক লিখো",solve:"অঙ্ক সমাধান করো",
+ image:"অথবা অঙ্কের ছবি আপলোড করো",read:"ছবি পড়ো",
+ result:"সমাধান",tutorial:"ব্যবহারের নিয়ম",
+ waiting:"গণিতের টুল লোড হচ্ছে...",
+ loading:"হিসাব করা হচ্ছে...",
+ error:"অঙ্কটি সমাধান করা যায়নি। ইনপুট পরীক্ষা করো।",
+ answer:"উত্তর",steps:"ধাপসমূহ",
+ original:"প্রদত্ত অঙ্ক",calculated:"হিসাব",
+ final:"চূড়ান্ত উত্তর",ocr:"ছবি পড়া হচ্ছে...",
+ noImage:"আগে একটি ছবি নির্বাচন করো।",
+ noText:"ছবি থেকে অঙ্ক পড়া যায়নি। পরিষ্কার ছবি দাও।",
+ examples:"উদাহরণ",
+ tutorialText:[
+ "১. অঙ্কের বিভাগ নির্বাচন করো।",
+ "২. উদাহরণের নিয়ম অনুসারে অঙ্ক লিখো।",
+ "৩. Solve Math বাটনে চাপ দাও।",
+ "৪. ছবি দিতে চাইলে আপলোড করে Read image চাপ দাও।",
+ "৫. উত্তর ও হিসাবের ধাপ দেখো।",
+ "গুণের জন্য * এবং ঘাতের জন্য ^ ব্যবহার করো।"
+ ]
 },
 es:{
-tag:"Ayuda matemática rápida sin modelo de IA",
-heading:"Solucionador Matemático",language:"Idioma",
-question:"Escribe tu problema",placeholder:"Ejemplo: 2x + 5 = 15",
-image:"Subir imagen matemática",solve:"Resolver",
-read:"Leer imagen",answer:"Respuesta",steps:"Solución paso a paso",
-topics:"Matemáticas compatibles",tutorial:"Cómo usar MATHORA",
-status:"Listo. Escribe una pregunta o sube una imagen.",
-empty:"Escribe una pregunta.",reading:"Leyendo imagen. La primera carga puede tardar.",
-detected:"Texto detectado. Revísalo y pulsa Resolver.",
-error:"No se pudo resolver. Prueba una expresión más sencilla.",
-disclaimer:"El reconocimiento puede fallar con escritura a mano y fórmulas complejas.",
-t1:"1. Escribe un problema matemático.",
-t2:"2. Puedes resolver operaciones y ecuaciones lineales sencillas.",
-t3:"3. Ejemplo: 2x + 5 = 15 o 25% de 200.",
-t4:"4. Sube una imagen y pulsa Leer imagen.",
-t5:"5. Comprueba el texto reconocido antes de resolver.",
-t6:"6. Es un motor matemático del navegador, no una IA generativa.",
-t7:"7. La primera lectura de imágenes necesita internet."
+ language:"Idioma",category:"Categoría matemática",
+ question:"Escribe tu problema",solve:"Resolver",
+ image:"O sube una imagen",read:"Leer imagen",
+ result:"Solución",tutorial:"Cómo usar",
+ waiting:"Cargando herramientas...",loading:"Calculando...",
+ error:"No se pudo resolver el problema.",
+ answer:"Respuesta",steps:"Pasos",
+ original:"Problema original",calculated:"Cálculo",
+ final:"Respuesta final",ocr:"Leyendo imagen...",
+ noImage:"Selecciona una imagen primero.",
+ noText:"No se pudo reconocer el problema.",
+ examples:"Ejemplos",
+ tutorialText:[
+ "1. Selecciona una categoría.",
+ "2. Escribe el problema usando el formato de ejemplo.",
+ "3. Pulsa Resolver.",
+ "4. Sube una imagen y pulsa Leer imagen.",
+ "5. Revisa la respuesta y los pasos.",
+ "Usa * para multiplicar y ^ para potencias."
+ ]
 },
 ar:{
-tag:"مساعدة رياضية سريعة دون نموذج ذكاء اصطناعي",
-heading:"حل الرياضيات الذكي",language:"اللغة",
-question:"اكتب مسألة الرياضيات",placeholder:"مثال: 2x + 5 = 15",
-image:"ارفع صورة المسألة",solve:"حل المسألة",
-read:"قراءة الصورة",answer:"الإجابة",steps:"الحل خطوة بخطوة",
-topics:"الرياضيات المدعومة",tutorial:"كيفية استخدام MATHORA",
-status:"جاهز. اكتب سؤالاً أو ارفع صورة.",
-empty:"اكتب سؤالاً أولاً.",reading:"جارٍ قراءة الصورة. قد يستغرق التحميل الأول وقتاً.",
-detected:"تم اكتشاف النص. راجعه واضغط على حل المسألة.",
-error:"تعذر حل المسألة. جرب تعبيراً أبسط.",
-disclaimer:"قد لا يتعرف قارئ الصور على الكتابة اليدوية والصيغ المعقدة بدقة.",
-t1:"1. اكتب مسألة رياضية في مربع السؤال.",
-t2:"2. يمكنك حل العمليات الحسابية والمعادلات الخطية البسيطة.",
-t3:"3. مثال: 2x + 5 = 15 أو 25% من 200.",
-t4:"4. ارفع صورة واضغط على قراءة الصورة.",
-t5:"5. تحقق من النص المستخرج قبل الحل.",
-t6:"6. هذا محرك رياضي في المتصفح وليس نموذج ذكاء اصطناعي توليدي.",
-t7:"7. يتطلب الاستخدام الأول لقراءة الصور اتصالاً بالإنترنت."
+ language:"اللغة",category:"قسم الرياضيات",
+ question:"اكتب المسألة الرياضية",solve:"حل المسألة",
+ image:"أو ارفع صورة",read:"قراءة الصورة",
+ result:"الحل",tutorial:"طريقة الاستخدام",
+ waiting:"جار تحميل الأدوات...",loading:"جار الحساب...",
+ error:"تعذر حل المسألة. تحقق من الإدخال.",
+ answer:"الإجابة",steps:"الخطوات",
+ original:"المسألة الأصلية",calculated:"الحساب",
+ final:"الإجابة النهائية",ocr:"جار قراءة الصورة...",
+ noImage:"اختر صورة أولاً.",
+ noText:"تعذر التعرف على المسألة.",
+ examples:"أمثلة",
+ tutorialText:[
+ "١. اختر قسم الرياضيات.",
+ "٢. اكتب المسألة حسب المثال.",
+ "٣. اضغط على زر الحل.",
+ "٤. ارفع الصورة واضغط قراءة الصورة.",
+ "٥. راجع الإجابة والخطوات.",
+ "استخدم * للضرب و ^ للأسس."
+ ]
 },
 hi:{
-tag:"AI मॉडल के बिना तेज़ गणित सहायता",
-heading:"स्मार्ट गणित समाधान",language:"भाषा",
-question:"गणित का प्रश्न लिखें",placeholder:"उदाहरण: 2x + 5 = 15",
-image:"गणित की तस्वीर अपलोड करें",solve:"हल करें",
-read:"तस्वीर पढ़ें",answer:"उत्तर",steps:"चरण-दर-चरण हल",
-topics:"समर्थित गणित",tutorial:"MATHORA का उपयोग कैसे करें",
-status:"तैयार। प्रश्न लिखें या तस्वीर अपलोड करें।",
-empty:"कृपया प्रश्न लिखें।",reading:"तस्वीर पढ़ी जा रही है। पहली बार समय लग सकता है।",
-detected:"पाठ मिल गया। जाँचें और हल करें दबाएँ।",
-error:"प्रश्न हल नहीं हो सका। सरल प्रश्न आज़माएँ।",
-disclaimer:"हस्तलिखित और जटिल गणितीय सूत्र सही ढंग से नहीं पढ़े जा सकते।",
-t1:"1. प्रश्न बॉक्स में गणित का प्रश्न लिखें।",
-t2:"2. सामान्य गणना और सरल रैखिक समीकरण हल करें।",
-t3:"3. उदाहरण: 2x + 5 = 15 या 200 का 25%।",
-t4:"4. तस्वीर अपलोड करें और तस्वीर पढ़ें दबाएँ।",
-t5:"5. हल करने से पहले पहचाने गए पाठ को जाँचें।",
-t6:"6. यह ब्राउज़र गणित इंजन है, जनरेटिव AI नहीं।",
-t7:"7. पहली बार तस्वीर पढ़ने के लिए इंटरनेट चाहिए।"
+ language:"भाषा",category:"गणित श्रेणी",
+ question:"अपना गणित का सवाल लिखें",solve:"हल करें",
+ image:"या गणित की तस्वीर अपलोड करें",read:"तस्वीर पढ़ें",
+ result:"समाधान",tutorial:"उपयोग कैसे करें",
+ waiting:"गणित उपकरण लोड हो रहे हैं...",loading:"गणना हो रही है...",
+ error:"सवाल हल नहीं हो सका। इनपुट जांचें।",
+ answer:"उत्तर",steps:"चरण",
+ original:"मूल सवाल",calculated:"गणना",
+ final:"अंतिम उत्तर",ocr:"तस्वीर पढ़ी जा रही है...",
+ noImage:"पहले तस्वीर चुनें।",
+ noText:"सवाल पढ़ा नहीं जा सका।",
+ examples:"उदाहरण",
+ tutorialText:[
+ "1. गणित की श्रेणी चुनें।",
+ "2. उदाहरण के अनुसार सवाल लिखें।",
+ "3. हल करें बटन दबाएं।",
+ "4. तस्वीर अपलोड करके तस्वीर पढ़ें दबाएं।",
+ "5. उत्तर और चरण देखें।",
+ "गुणा के लिए * और घात के लिए ^ लिखें।"
+ ]
 },
 ur:{
-tag:"AI ماڈل کے بغیر تیز ریاضی مدد",
-heading:"اسمارٹ ریاضی حل",language:"زبان",
-question:"ریاضی کا سوال لکھیں",placeholder:"مثال: 2x + 5 = 15",
-image:"ریاضی کی تصویر اپ لوڈ کریں",solve:"حل کریں",
-read:"تصویر پڑھیں",answer:"جواب",steps:"مرحلہ وار حل",
-topics:"معاون ریاضی",tutorial:"MATHORA استعمال کرنے کا طریقہ",
-status:"تیار ہے۔ سوال لکھیں یا تصویر اپ لوڈ کریں۔",
-empty:"براہ کرم سوال لکھیں۔",reading:"تصویر پڑھی جا رہی ہے۔ پہلی بار وقت لگ سکتا ہے۔",
-detected:"متن مل گیا۔ اسے دیکھیں اور حل کریں دبائیں۔",
-error:"سوال حل نہیں ہو سکا۔ آسان سوال آزمائیں۔",
-disclaimer:"ہاتھ سے لکھی اور پیچیدہ ریاضی کی علامتیں درست طور پر نہیں پڑھی جا سکتیں۔",
-t1:"1. سوال والے خانے میں ریاضی کا سوال لکھیں۔",
-t2:"2. عام حساب اور آسان خطی مساوات حل کریں۔",
-t3:"3. مثال: 2x + 5 = 15 یا 200 کا 25%۔",
-t4:"4. تصویر اپ لوڈ کریں اور تصویر پڑھیں دبائیں۔",
-t5:"5. حل کرنے سے پہلے پہچانے گئے متن کو چیک کریں۔",
-t6:"6. یہ براؤزر کا ریاضی انجن ہے، جنریٹو AI نہیں۔",
-t7:"7. پہلی بار تصویر پڑھنے کے لیے انٹرنیٹ درکار ہے۔"
+ language:"زبان",category:"ریاضی کی قسم",
+ question:"اپنا سوال لکھیں",solve:"حل کریں",
+ image:"یا تصویر اپ لوڈ کریں",read:"تصویر پڑھیں",
+ result:"حل",tutorial:"استعمال کا طریقہ",
+ waiting:"ریاضی کے ٹول لوڈ ہو رہے ہیں...",loading:"حساب ہو رہا ہے...",
+ error:"سوال حل نہیں ہو سکا۔ ان پٹ چیک کریں۔",
+ answer:"جواب",steps:"مراحل",
+ original:"اصل سوال",calculated:"حساب",
+ final:"حتمی جواب",ocr:"تصویر پڑھی جا رہی ہے...",
+ noImage:"پہلے تصویر منتخب کریں۔",
+ noText:"سوال پڑھا نہیں جا سکا۔",
+ examples:"مثالیں",
+ tutorialText:[
+ "1. ریاضی کی قسم منتخب کریں۔",
+ "2. مثال کے مطابق سوال لکھیں۔",
+ "3. حل کریں کا بٹن دبائیں۔",
+ "4. تصویر اپ لوڈ کرکے تصویر پڑھیں دبائیں۔",
+ "5. جواب اور مراحل دیکھیں۔",
+ "ضرب کے لیے * اور طاقت کے لیے ^ استعمال کریں۔"
+ ]
 }
 };
 
 const $=id=>document.getElementById(id);
-const language=$("language");
-let current="en";
+let currentLanguage="en";
 
-function translate(){
-current=language.value;
-const t=T[current];
-document.documentElement.lang=current;
-document.documentElement.dir=current==="ar"||current==="ur"?"rtl":"ltr";
-$("tag").textContent=t.tag;
-$("heading").textContent=t.heading;
-$("languageLabel").textContent=t.language;
-$("questionLabel").textContent=t.question;
-$("question").placeholder=t.placeholder;
-$("imageLabel").textContent=t.image;
-$("solve").textContent=t.solve;
-$("readImage").textContent=t.read;
-$("answerTitle").textContent=t.answer;
-$("stepsTitle").textContent=t.steps;
-$("topicsTitle").textContent=t.topics;
-$("tutorialTitle").textContent=t.tutorial;
-$("status").textContent=t.status;
-$("tutorial").innerHTML=[
-t.t1,t.t2,t.t3,t.t4,t.t5,t.t6,t.t7
-].map(x=>`<p>${x}</p>`).join("");
-$("topics").innerHTML=[
-"Arithmetic","Algebra","Linear Equations","Percentage",
-"Fractions","Powers","Square Roots","Trigonometry","Logarithms"
-].map(x=>`<span class="topic">${x}</span>`).join("");
+function updateLanguage(){
+ currentLanguage=$("language").value;
+ const t=translations[currentLanguage];
+ $("languageLabel").textContent=t.language;
+ $("categoryLabel").textContent=t.category;
+ $("questionLabel").textContent=t.question;
+ $("solveButton").textContent=t.solve;
+ $("imageLabel").textContent=t.image;
+ $("readImageButton").textContent=t.read;
+ $("resultTitle").textContent=t.result;
+ $("tutorialTitle").textContent=t.tutorial;
+ $("tutorial").textContent=t.tutorialText.join("\n\n");
+ $("status").textContent="";
 }
-language.addEventListener("change",translate);
-translate();
+$("language").addEventListener("change",updateLanguage);
+updateLanguage();
 
-function normalize(s){
-return s.toLowerCase()
-.replace(/×/g,"*").replace(/÷/g,"/")
-.replace(/[−–]/g,"-").replace(/π/g,"pi")
-.replace(/√\s*(\d+(?:\.\d+)?)/g,"sqrt($1)")
-.replace(/\s+/g,"")
-.replace(/(\d)([a-z])/g,"$1*$2")
-.replace(/([a-z])(\d)/g,"$1*$2")
-.replace(/\)\(/g,")*(");
+function showStatus(message){$("status").textContent=message;}
+
+function loadScript(url){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src=url;
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error("Library download failed"));
+  document.head.appendChild(script);
+ });
 }
 
-function evaluate(source,xValue=0){
-let s=normalize(source);
-const tokens=s.match(/(?:\d+(?:\.\d*)?|\.\d+)|[a-z]+|[()+\-*/^%,]/g);
-if(!tokens||tokens.join("")!==s)throw Error("Invalid expression");
+let mathReady=false;
+let nerdamerReady=false;
 
-const out=[];
-for(let i=0;i<tokens.length;i++){
-const a=tokens[i],b=tokens[i+1];
-out.push(a);
-if(b&&(
-/^(?:\d|\.)/.test(a)||/^[a-z]+$/.test(a)||a===")"
-)&&(
-/^(?:\d|\.)/.test(b)||/^[a-z]+$/.test(b)||b==="("
-)){
-out.push("*");
-}
-}
-let p=0;
-function expression(){
-let v=term();
-while(tokens2[p]==="+"||tokens2[p]==="-"){
-let op=tokens2[p++],n=term();
-v=op==="+"?v+n:v-n;
-}
-return v;
-}
-function term(){
-let v=power();
-while(["*","/","%"].includes(tokens2[p])){
-let op=tokens2[p++],n=power();
-if(op==="*")v*=n;
-else if(op==="/")v/=n;
-else v%=n;
-}
-return v;
-}
-function power(){
-let v=unary();
-if(tokens2[p]==="^"){p++;v=Math.pow(v,power());}
-return v;
-}
-function unary(){
-if(tokens2[p]==="+"){p++;return unary();}
-if(tokens2[p]==="-"){p++;return -unary();}
-return atom();
-}
-function atom(){
-let a=tokens2[p++];
-if(a==="("){
-let v=expression();
-if(tokens2[p++]!==")")throw Error("Bracket");
-return v;
-}
-if(!a)throw Error("Missing");
-if(!isNaN(Number(a)))return Number(a);
-if(a==="x")return xValue;
-if(a==="pi")return Math.PI;
-if(a==="e")return Math.E;
-if(["sqrt","sin","cos","tan","log","ln","abs"].includes(a)){
-let v;
-if(tokens2[p]==="("){
-p++;v=expression();
-if(tokens2[p++]!==")")throw Error("Bracket");
-}else v=unary();
-if(a==="sqrt")return Math.sqrt(v);
-if(a==="sin")return Math.sin(v*Math.PI/180);
-if(a==="cos")return Math.cos(v*Math.PI/180);
-if(a==="tan")return Math.tan(v*Math.PI/180);
-if(a==="log")return Math.log10(v);
-if(a==="ln")return Math.log(v);
-if(a==="abs")return Math.abs(v);
-}
-throw Error("Unknown term");
-}
-const tokens2=out;
-let result=expression();
-if(p!==tokens2.length||!Number.isFinite(result))throw Error("Invalid");
-return result;
+async function loadMathTools(){
+ if(!mathReady){
+  if(!window.math){
+   await loadScript("https://cdn.jsdelivr.net/npm/mathjs@14.0.1/lib/browser/math.js");
+  }
+  if(!window.math) throw new Error("Math library unavailable");
+  mathReady=true;
+ }
+ if(!nerdamerReady){
+  if(!window.nerdamer){
+   await loadScript("https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js");
+   await loadScript("https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js");
+   await loadScript("https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js");
+   await loadScript("https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js");
+  }
+  if(!window.nerdamer) throw new Error("Algebra library unavailable");
+  nerdamerReady=true;
+ }
 }
 
-function solve(){
-const raw=$("question").value.trim();
-const t=T[current];
-$("answer").textContent="—";
-$("steps").textContent="—";
-if(!raw){$("status").textContent=t.empty;return;}
-try{
-if(raw.includes("=")){
-const parts=raw.split("=");
-if(parts.length!==2)throw Error();
-const left=x=>evaluate(parts[0],x);
-const right=x=>evaluate(parts[1],x);
-const f=x=>left(x)-right(x);
-const a=f(0),b=f(1),slope=b-a;
-if(Math.abs(slope)<1e-10)throw Error();
-const x=-a/slope;
-if(!Number.isFinite(x))throw Error();
-$("answer").textContent="x = "+Number(x.toFixed(8));
-$("steps").textContent=
-"1. Move all terms to one side.\n"+
-"2. Calculate the equation at x = 0 and x = 1.\n"+
-"3. Find the coefficient of x.\n"+
-"4. Solve for x.\n\n"+
-"Result: x = "+Number(x.toFixed(8));
-}else{
-const value=evaluate(raw);
-$("answer").textContent=Number(value.toFixed(10)).toString();
-$("steps").textContent=
-"1. Read the mathematical expression.\n"+
-"2. Apply the order of operations.\n"+
-"3. Calculate the result.\n\n"+
-"Result: "+value;
+function cleanNumber(n){
+ if(typeof n==="number" && Number.isFinite(n)){
+  return Number(n.toFixed(10)).toString();
+ }
+ return String(n);
 }
-$("status").textContent="✓";
-}catch(e){
-$("answer").textContent=t.error;
-$("steps").textContent="Try a simpler arithmetic expression or linear equation.";
-$("status").textContent="";
-}
-}
-$("solve").addEventListener("click",solve);
 
-async function readImage(){
-const file=$("image").files[0];
-const t=T[current];
-if(!file){$("status").textContent=t.empty;return;}
-$("status").textContent=t.reading;
-try{
-if(!window.Tesseract){
-await new Promise((resolve,reject)=>{
-const script=document.createElement("script");
-script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-script.onload=resolve;
-script.onerror=reject;
-document.head.appendChild(script);
+function displayResult(answer,steps){
+ const t=translations[currentLanguage];
+ $("result").innerHTML="";
+ const title=document.createElement("div");
+ title.className="answer";
+ title.textContent=t.answer+": "+answer;
+ const heading=document.createElement("p");
+ heading.textContent=t.steps;
+ const body=document.createElement("div");
+ body.className="result";
+ body.textContent=steps.join("\n");
+ $("result").append(title,heading,body);
+}
+
+function evaluateExpression(expression){
+ const scope={
+  pi:Math.PI,e:Math.E,
+  sin:x=>Math.sin(x*Math.PI/180),
+  cos:x=>Math.cos(x*Math.PI/180),
+  tan:x=>Math.tan(x*Math.PI/180),
+  asin:x=>Math.asin(x)*180/Math.PI,
+  acos:x=>Math.acos(x)*180/Math.PI,
+  atan:x=>Math.atan(x)*180/Math.PI
+ };
+ return math.evaluate(expression,scope);
+}
+
+function solveGeometry(input){
+ const text=input.toLowerCase().replace(/\s+/g,"");
+ const get=(key)=>{
+  const match=text.match(new RegExp(key+"=([0-9.]+)"));
+  return match?Number(match[1]):NaN;
+ };
+ let r,l,w,b,h,s;
+ if(text.startsWith("circle")){
+  r=get("r");
+  if(!(r>0)) throw Error();
+  return ["Area = "+cleanNumber(Math.PI*r*r),
+          "Circumference = "+cleanNumber(2*Math.PI*r)];
+ }
+ if(text.startsWith("rectangle")){
+  l=get("l");w=get("w");
+  if(!(l>0&&w>0)) throw Error();
+  return ["Area = "+cleanNumber(l*w),
+          "Perimeter = "+cleanNumber(2*(l+w))];
+ }
+ if(text.startsWith("triangle")){
+  b=get("b");h=get("h");
+  if(!(b>0&&h>0)) throw Error();
+  return ["Area = ½ × base × height",
+          "Area = "+cleanNumber(.5*b*h)];
+ }
+ if(text.startsWith("square")){
+  s=get("s");
+  if(!(s>0)) throw Error();
+  return ["Area = side × side = "+cleanNumber(s*s),
+          "Perimeter = "+cleanNumber(4*s)];
+ }
+ if(text.startsWith("cube")){
+  s=get("s");
+  if(!(s>0)) throw Error();
+  return ["Volume = side³ = "+cleanNumber(s**3),
+          "Surface area = "+cleanNumber(6*s*s)];
+ }
+ if(text.startsWith("sphere")){
+  r=get("r");
+  if(!(r>0)) throw Error();
+  return ["Volume = "+cleanNumber(4/3*Math.PI*r**3),
+          "Surface area = "+cleanNumber(4*Math.PI*r*r)];
+ }
+ if(text.startsWith("cylinder")){
+  r=get("r");h=get("h");
+  if(!(r>0&&h>0)) throw Error();
+  return ["Volume = π × r² × h",
+          "Volume = "+cleanNumber(Math.PI*r*r*h),
+          "Curved surface area = "+cleanNumber(2*Math.PI*r*h)];
+ }
+ throw Error();
+}
+
+async function solveProblem(){
+ const t=translations[currentLanguage];
+ const input=$("problem").value.trim();
+ if(!input){showStatus(t.error);return}
+ showStatus(t.loading);
+ $("result").textContent="";
+ try{
+  const category=$("category").value;
+  let answer="",steps=[];
+
+  if(category==="geometry"){
+   const result=solveGeometry(input);
+   answer=result[0];
+   steps=result;
+  }
+  else if(category==="statistics"){
+   const values=input.split(/[,;\s]+/).filter(Boolean).map(Number);
+   if(values.length<1||values.some(v=>!Number.isFinite(v))) throw Error();
+   const sorted=[...values].sort((a,b)=>a-b);
+   const sum=values.reduce((a,b)=>a+b,0);
+   const mean=sum/values.length;
+   const mid=Math.floor(sorted.length/2);
+   const median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+   const counts={};
+   values.forEach(v=>counts[v]=(counts[v]||0)+1);
+   const maxCount=Math.max(...Object.values(counts));
+   const modes=Object.keys(counts).filter(k=>counts[k]===maxCount);
+   answer="Mean: "+cleanNumber(mean);
+   steps=[
+    "Numbers: "+values.join(", "),
+    "Count: "+values.length,
+    "Sum: "+cleanNumber(sum),
+    "Mean = sum ÷ count = "+cleanNumber(mean),
+    "Median = "+cleanNumber(median),
+    "Mode = "+(maxCount===1?"No mode":modes.join(", "))
+   ];
+  }
+  else{
+   await loadMathTools();
+
+   if(category==="algebra"){
+    const solutions=nerdamer.solveEquations(input);
+    if(!solutions||!solutions.length) throw Error();
+    answer=solutions.map(x=>x[0]+" = "+x[1]).join(", ");
+    steps=[
+     "Original problem: "+input,
+     "The equation was solved symbolically.",
+     "Substitute the result into the original equation to verify."
+    ];
+   }
+   else if(category==="calculus"){
+    let expression=input;
+    let operation="diff";
+    if(input.toLowerCase().startsWith("integrate:")){
+     operation="integrate";
+     expression=input.substring(10).trim();
+    }else if(input.toLowerCase().startsWith("diff:")){
+     expression=input.substring(5).trim();
+    }
+    const result=nerdamer(operation+"("+expression+",x)").toString();
+    answer=result;
+    steps=[
+     "Original expression: "+expression,
+     operation==="diff"?"Differentiate with respect to x.":"Integrate with respect to x.",
+     "Result: "+result
+    ];
+   }
+   else{
+    let result=evaluateExpression(input);
+    answer=cleanNumber(result);
+    steps=[
+     "Original expression: "+input,
+     "Evaluate the expression using standard mathematical rules.",
+     "Calculated result: "+answer
+    ];
+   }
+  }
+
+  displayResult(answer,steps);
+  showStatus("");
+ }catch(error){
+  showStatus(t.error);
+  $("result").textContent=t.error+
+   "\n\nPlease check the format and try again.";
+ }
+}
+
+$("solveButton").addEventListener("click",solveProblem);
+
+$("readImageButton").addEventListener("click",async()=>{
+ const t=translations[currentLanguage];
+ const file=$("imageInput").files[0];
+ if(!file){showStatus(t.noImage);return}
+ showStatus(t.ocr);
+ try{
+  if(!window.Tesseract){
+   await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  }
+  const result=await Tesseract.recognize(file,"eng");
+  const text=result.data.text.trim();
+  if(!text){showStatus(t.noText);return}
+  $("problem").value=text;
+  showStatus("Image text detected. Check it, then press Solve Math.");
+ }catch(e){
+  showStatus(t.noText);
+ }
 });
-}
-const worker=await Tesseract.createWorker("eng",1);
-const result=await worker.recognize(file);
-await worker.terminate();
-$("question").value=result.data.text.trim();
-$("status").textContent=t.detected;
-}catch(e){
-$("status").textContent=t.error;
-}
-}
-$("readImage").addEventListener("click",readImage);
 </script>
 </body>
 </html>
-
